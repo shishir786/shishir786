@@ -1,7 +1,7 @@
-<picture>
+<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=shishir786"><picture>
   <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-map?username=shishir786&mode=light&v=2026-11-11" />
   <img src="https://www.gitskins.com/api/section/metro-map?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="Abdullah Shishir's repositories as a metro map, one line per language" />
-</picture>
+</picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-about?username=shishir786&mode=light&v=2026-11-11" />
