@@ -3,8 +3,6 @@
   <img src="https://www.gitskins.com/api/section/metro-map?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="Abdullah Shishir's repositories as a metro map, one line per language" />
 </picture>
 
-<sub>Every line is a language I write; every stop is one of my projects.</sub>
-
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-about?username=shishir786&mode=light&v=2026-11-11" />
   <img src="https://www.gitskins.com/api/section/metro-about?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="About Abdullah Shishir: Full-stack developer I build things end to end, from clean UIs to the APIs behind them" />
