@@ -17,6 +17,8 @@ const FEATURED_REPOS = [
 ];
 
 const EXCLUDED_REPOS = new Set(["Train-journy-view-using-open-gl"]);
+const EXCLUDED_LANGS = new Set(["HTML"]);
+const TIE_BREAK_LANG = "Dart"; // wins a map line over languages with as many repos
 
 const TOOLKIT = [
   { group: "Languages", items: "TypeScript · JavaScript · Python · PHP · Java · C++ · C#" },
@@ -69,7 +71,7 @@ const LANG_COLORS = {
   C: "#555555",
   HTML: "#e34c26",
   CSS: "#563d7c",
-  "Jupyter Notebook": "#da5b0b",
+  "Jupyter Notebook": "#ec4899",
 };
 
 const esc = (s = "") =>
@@ -113,8 +115,8 @@ function makeBadge(name = "") {
   if (name === "JavaScript") return "JS";
   if (name === "C#") return "CS";
   if (name === "Jupyter Notebook") return "JUP";
-  const clean = name.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-  return clean.slice(0, 3) || "CODE";
+  const clean = name.replace(/[^A-Za-z0-9+]/g, "").toUpperCase();
+  return (clean.length <= 4 ? clean : clean.slice(0, 3)) || "CODE";
 }
 
 function isCollaboratorRepo(repo) {
@@ -267,6 +269,7 @@ async function fetchData() {
     totalStars += r.stargazerCount;
     for (const edge of r.languages.edges) {
       const name = edge.node.name;
+      if (EXCLUDED_LANGS.has(name)) continue;
       langBytes.set(name, (langBytes.get(name) || 0) + edge.size);
       if (edge.node.color && !LANG_COLORS[name]) {
         langColors.set(name, edge.node.color);
@@ -419,6 +422,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       .filter(
         (r) =>
           r.primaryLanguage &&
+          !EXCLUDED_LANGS.has(r.primaryLanguage.name) &&
           r.name.toLowerCase() !== USERNAME.toLowerCase()
       )
       .map((r) => [r.name, r])
@@ -430,18 +434,24 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     groups.get(lang).push(r);
   }
   const lines = [...groups.entries()]
-    .sort((a, b) => b[1].length - a[1].length)
+    .sort(
+      (a, b) =>
+        b[1].length - a[1].length ||
+        (b[0] === TIE_BREAK_LANG) - (a[0] === TIE_BREAK_LANG)
+    )
     .slice(0, MAX_MAP_LANGS);
 
-  // Diagonals are always 45° through the hub, so only the track heights vary.
+  // Diagonals are always 45°. laneL/laneR shift each one so lines run side by
+  // side into the hub; lanes follow track height, so they only cross under it.
   const slots = [
-    { yLeft: 146, yRight: 313, dur: 12 },
-    { yLeft: 438, yRight: 559, dur: 13.2 },
-    { yLeft: 212, yRight: 235, dur: 14 },
-    { yLeft: 504, yRight: 481, dur: 14.8 },
-    { yLeft: 278, yRight: 157, dur: 15.6 },
-    { yLeft: 570, yRight: 403, dur: 16.5 },
+    { yLeft: 146, laneL: -14, yRight: 313, laneR: 14, dur: 12 },
+    { yLeft: 438, laneL: -14, yRight: 559, laneR: 14, dur: 13.2 },
+    { yLeft: 212, laneL: 0, yRight: 235, laneR: 0, dur: 14 },
+    { yLeft: 504, laneL: 0, yRight: 481, laneR: 0, dur: 14.8 },
+    { yLeft: 278, laneL: 14, yRight: 157, laneR: -14, dur: 15.6 },
+    { yLeft: 570, laneL: 14, yRight: 403, laneR: -14, dur: 16.5 },
   ];
+  const charW = 6.4;
   const pillX = 48;
   const pillW = 142;
   const xStart = pillX + pillW;
@@ -451,17 +461,19 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   let trainsSvg = "";
   let stopsSvg = "";
   lines.forEach(([langName, langRepos], idx) => {
-    const { yLeft, yRight, dur } = slots[idx];
+    const { yLeft, laneL, yRight, laneR, dur } = slots[idx];
     const color =
       LANG_COLORS[langName] ||
       langRepos[0].primaryLanguage.color ||
       t.lineColors[idx % t.lineColors.length];
-    const bendL = cx - Math.abs(yLeft - cy);
-    const bendR = cx + Math.abs(yRight - cy);
+    const bendL = cx - Math.abs(yLeft - laneL - cy);
+    const bendR = cx + Math.abs(yRight - laneR - cy);
+    const dirL = Math.sign(cy - yLeft);
+    const dirR = Math.sign(cy - yRight);
     const pillY = yLeft - 16;
 
     tracksSvg += `
-      <path id="metro-track-${idx}" d="M ${xStart} ${yLeft} L ${bendL} ${yLeft} L ${cx} ${cy} L ${bendR} ${yRight} L ${xEnd} ${yRight}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      <path id="metro-track-${idx}" d="M ${xStart} ${yLeft} L ${bendL - 20} ${yLeft} Q ${bendL} ${yLeft} ${bendL + 14} ${yLeft + 14 * dirL} L ${cx} ${cy + laneL} L ${cx} ${cy + laneR} L ${bendR - 14} ${yRight + 14 * dirR} Q ${bendR} ${yRight} ${bendR + 20} ${yRight} L ${xEnd} ${yRight}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
     // Negative begin: trains are already en route instead of parked at 0,0.
     trainsSvg += `
       <g>
@@ -474,23 +486,38 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       <rect x="${pillX}" y="${pillY}" width="${pillW}" height="32" rx="16" fill="${color}"/>
       <rect x="${pillX + 9}" y="${pillY + 6}" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
       <text x="${pillX + 23}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="${color}">${esc(makeBadge(langName))}</text>
-      <text x="${pillX + 91}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.toUpperCase(), 11))}</text>`;
+      <text x="${pillX + 91}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.replace(" Notebook", "").toUpperCase(), 11))}</text>`;
 
-    const drawStops = (names, from, to, y) =>
+    // [lo, hi] is the room for labels; the bend side is tighter away from the hub,
+    // where the neighbouring diagonals pass.
+    const drawStops = (names, from, to, y, isLeft) => {
+      const gap = (to - from) / names.length;
       names.forEach((name, i) => {
-        const x = Math.round(from + ((i + 0.5) * (to - from)) / names.length);
-        // Alternate sides, starting away from the hub to stay clear of the diagonals.
-        const above = (i % 2 === 0) === (y < cy);
-        const labelY = above ? y - 15 : y + 24;
+        const x = Math.round(from + (i + 0.5) * gap);
+        const hubSide = i % 2 === 1;
+        const above = hubSide === y > cy;
+        const inset = hubSide ? -6 : 16;
+        const lo = isLeft ? xStart - 14 : bendR + inset;
+        const hi = isLeft ? bendL - inset : w - 14;
+        const room = Math.min(
+          2 * (x - lo),
+          2 * (hi - x),
+          names.length > 2 ? 2 * gap - 14 : Infinity
+        );
+        const label = truncate(name, Math.min(26, Math.floor(room / charW)));
         stopsSvg += `
-      <circle cx="${x}" cy="${y}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
-      <text x="${x}" y="${labelY}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
+      <circle cx="${x}" cy="${y}" r="7" fill="${t.bg}" stroke="${color}" stroke-width="3.2"/>
+      <text x="${x}" y="${above ? y - 16 : y + 25}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(label)}</text>`;
       });
+    };
 
+    // Split stops by track length so the short outer tracks stay uncrowded.
     const names = langRepos.slice(0, MAX_LINE_STOPS).map((r) => r.name);
-    const half = Math.ceil(names.length / 2);
-    drawStops(names.slice(0, half), xStart + 14, bendL, yLeft);
-    drawStops(names.slice(half), Math.max(bendR, cx + 64), xEnd, yRight);
+    const lenL = bendL - xStart;
+    const lenR = xEnd - bendR;
+    const nLeft = Math.max(1, Math.round((names.length * lenL) / (lenL + lenR)));
+    drawStops(names.slice(0, nLeft), xStart + 10, bendL, yLeft, true);
+    drawStops(names.slice(nLeft), bendR + 20, xEnd, yRight, false);
   });
   const linesSvg = tracksSvg + stopsSvg + trainsSvg;
 
