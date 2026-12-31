@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="152" viewBox="0 0 900 152">
+  <rect width="900" height="152" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="0" y="0" width="900" height="4" rx="2" fill="#0969da"/>
+  <circle cx="38" cy="34" r="11" fill="#0969da"/>
+  <text x="38" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">M</text>
+  <text x="58" y="38" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#59636e">Interchange</text>
+  <text x="28" y="78" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="#1f2328">Abdullah Shishir</text>
+  <text x="28" y="106" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="#59636e">Full-stack developer ⚡ I build things end to end, from clean UIs to the APIs behind them.</text>
+  <text x="28" y="132" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" fill="#59636e">Bangladesh · Startup · 5 followers · 26 repositories · ★ 20 stars</text>
+</svg>
