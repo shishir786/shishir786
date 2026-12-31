@@ -4,7 +4,8 @@ import path from "node:path";
 const USERNAME = process.env.GH_USERNAME || "shishir786";
 const TOKEN = process.env.GITHUB_TOKEN;
 const BRAND = process.env.METRO_BRAND || "SHISHIR METRO";
-const MAX_MAP_LANGS = 6;
+const MAX_MAP_LANGS = 4;
+const MAX_LINE_STOPS = 6;
 const OUT_DIR = path.resolve("assets");
 
 // Fallback order if pinnedItems is empty
@@ -412,103 +413,86 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   const cx = w / 2;
   const cy = 358;
 
+  // Only the user's own public projects, pinned ones first.
+  const repos = new Map(
+    [...d.pinnedRepos, ...d.repos]
+      .filter(
+        (r) =>
+          r.primaryLanguage &&
+          !r.isPrivate &&
+          !isCollaboratorRepo(r) &&
+          r.name.toLowerCase() !== USERNAME.toLowerCase()
+      )
+      .map((r) => [r.name, r])
+  );
   const groups = new Map();
-  for (const r of d.repos) {
-    if (r.isFork || EXCLUDED_REPOS.has(r.name)) continue;
-    const lang = r.primaryLanguage?.name;
-    if (!lang) continue;
+  for (const r of repos.values()) {
+    const lang = r.primaryLanguage.name;
     if (!groups.has(lang)) groups.set(lang, []);
-    groups.get(lang).push(r.name);
+    groups.get(lang).push(r);
   }
+  const lines = [...groups.entries()]
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, MAX_MAP_LANGS);
 
-  for (const pin of d.pinnedRepos) {
-    if (pin.isFork || EXCLUDED_REPOS.has(pin.name)) continue;
-    const lang = pin.primaryLanguage?.name;
-    if (!lang) continue;
-    const arr = groups.get(lang) || [];
-    if (!arr.includes(pin.name)) arr.unshift(pin.name);
-    groups.set(lang, arr);
-  }
-
-  const activeLangs = d.topLangs.slice(0, MAX_MAP_LANGS);
-
+  // Diagonals are always 45° through the hub, so only the track heights vary.
   const slots = [
-    { pillX: 48, pillY: 130, yLeft: 146, xL1: 190, xL2: 416, elbowL: 500, hubY: cy - 42, elbowR: 660, xR2: 1112, yRight: 164, leftStops: [255, 365], rightStops: [770, 925, 1052], dur: "12s", begin: "0s" },
-    { pillX: 96, pillY: 204, yLeft: 220, xL1: 238, xL2: 432, elbowL: 512, hubY: cy - 22, elbowR: 672, xR2: 1112, yRight: 244, leftStops: [345], rightStops: [895], dur: "13.2s", begin: "2.2s" },
-    { pillX: 48, pillY: 280, yLeft: 296, xL1: 190, xL2: 422, elbowL: 504, hubY: cy - 4, elbowR: 664, xR2: 1112, yRight: 326, leftStops: [305], rightStops: [895], dur: "14s", begin: "4.6s" },
-    { pillX: 48, pillY: 446, yLeft: 462, xL1: 190, xL2: 412, elbowL: 506, hubY: cy + 20, elbowR: 658, xR2: 1112, yRight: 434, leftStops: [265, 368], rightStops: [905], dur: "14.8s", begin: "7.1s" },
-    { pillX: 96, pillY: 522, yLeft: 538, xL1: 238, xL2: 404, elbowL: 518, hubY: cy + 38, elbowR: 646, xR2: 1112, yRight: 528, leftStops: [338], rightStops: [895], dur: "15.6s", begin: "9.5s" },
-    { pillX: 132, pillY: 590, yLeft: 606, xL1: 274, xL2: 392, elbowL: 528, hubY: cy + 52, elbowR: 632, xR2: 1112, yRight: 606, leftStops: [345], rightStops: [895], dur: "16.5s", begin: "12s" },
+    { yLeft: 176, yRight: 313, dur: 12 },
+    { yLeft: 485, yRight: 494, dur: 13.2 },
+    { yLeft: 246, yRight: 222, dur: 14 },
+    { yLeft: 552, yRight: 403, dur: 14.8 },
   ];
+  const pillX = 48;
+  const pillW = 142;
+  const xStart = pillX + pillW;
+  const xEnd = 1112;
 
-  const usedRepos = new Set();
-  const pinnedNames = new Set(d.pinnedRepos.map((p) => p.name));
-
-  let linesSvg = "";
-  activeLangs.forEach((langObj, idx) => {
-    const spec = slots[idx];
-    if (!spec) return;
-    const langName = langObj.name;
-    const badge = makeBadge(langName);
-
-    const ownRepos = (groups.get(langName) || []).filter(
-      (name) => !usedRepos.has(name)
-    );
-    const ownPinned = ownRepos.filter((name) => pinnedNames.has(name));
-    const ownOther = ownRepos.filter((name) => !pinnedNames.has(name));
-    const fallbackRepos = d.repos
-      .map((r) => r.name)
-      .filter((name) => !usedRepos.has(name));
-
-    const reposForLang = [
-      ...new Set([...ownPinned, ...ownOther, ...fallbackRepos]),
-    ];
-
+  let tracksSvg = "";
+  let trainsSvg = "";
+  let stopsSvg = "";
+  lines.forEach(([langName, langRepos], idx) => {
+    const { yLeft, yRight, dur } = slots[idx];
     const color =
-      langObj.color ||
       LANG_COLORS[langName] ||
+      langRepos[0].primaryLanguage.color ||
       t.lineColors[idx % t.lineColors.length];
+    const bendL = cx - Math.abs(yLeft - cy);
+    const bendR = cx + Math.abs(yRight - cy);
+    const pillY = yLeft - 16;
 
-    const dPath =
-      `M ${spec.xL1} ${spec.yLeft} L ${spec.xL2} ${spec.yLeft} ` +
-      `L ${spec.elbowL} ${spec.hubY} L ${cx} ${cy} ` +
-      `L ${spec.elbowR} ${spec.yRight} L ${spec.xR2} ${spec.yRight}`;
-
-    linesSvg += `<path id="metro-track-${idx}" d="${dPath}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
-    linesSvg += `
+    tracksSvg += `
+      <path id="metro-track-${idx}" d="M ${xStart} ${yLeft} L ${bendL} ${yLeft} L ${cx} ${cy} L ${bendR} ${yRight} L ${xEnd} ${yRight}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    // Negative begin: trains are already en route instead of parked at 0,0.
+    trainsSvg += `
       <g>
-        <rect x="-15" y="-5.5" width="30" height="11" rx="5.5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
-        <animateMotion dur="${spec.dur}" begin="${spec.begin}" repeatCount="indefinite" rotate="auto">
+        <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
+        <animateMotion dur="${dur}s" begin="-${idx * 3 + 1}s" repeatCount="indefinite" rotate="auto">
           <mpath href="#metro-track-${idx}"/>
         </animateMotion>
       </g>`;
-    linesSvg += `
-      <rect x="${spec.pillX}" y="${spec.pillY}" width="142" height="32" rx="16" fill="${color}"/>
-      <rect x="${spec.pillX + 9}" y="${spec.pillY + 6}" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
-      <text x="${spec.pillX + 23}" y="${spec.pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="${color}">${esc(badge)}</text>
-      <text x="${spec.pillX + 91}" y="${spec.pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.toUpperCase(), 11))}</text>`;
+    stopsSvg += `
+      <rect x="${pillX}" y="${pillY}" width="${pillW}" height="32" rx="16" fill="${color}"/>
+      <rect x="${pillX + 9}" y="${pillY + 6}" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
+      <text x="${pillX + 23}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="${color}">${esc(makeBadge(langName))}</text>
+      <text x="${pillX + 91}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.toUpperCase(), 11))}</text>`;
 
-    spec.leftStops.forEach((sx, sIdx) => {
-      const name = reposForLang[sIdx];
-      if (!name) return;
-      usedRepos.add(name);
-      const above = sIdx % 2 === 0;
-      linesSvg += `
-        <circle cx="${sx}" cy="${spec.yLeft}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
-        <text x="${sx}" y="${above ? spec.yLeft - 15 : spec.yLeft + 24}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
-    });
+    const drawStops = (names, from, to, y) =>
+      names.forEach((name, i) => {
+        const x = Math.round(from + ((i + 0.5) * (to - from)) / names.length);
+        // Alternate sides, starting away from the hub to stay clear of the diagonals.
+        const above = (i % 2 === 0) === (y < cy);
+        const labelY = above ? y - 15 : y + 24;
+        stopsSvg += `
+      <circle cx="${x}" cy="${y}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
+      <text x="${x}" y="${labelY}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
+      });
 
-    const rightRepos = reposForLang.slice(spec.leftStops.length);
-    spec.rightStops.forEach((sx, sIdx) => {
-      const name = rightRepos[sIdx];
-      if (!name) return;
-      usedRepos.add(name);
-      const above = sIdx % 2 === 0;
-      linesSvg += `
-        <circle cx="${sx}" cy="${spec.yRight}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
-        <text x="${sx}" y="${above ? spec.yRight - 15 : spec.yRight + 24}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 18))}</text>`;
-    });
+    const names = langRepos.slice(0, MAX_LINE_STOPS).map((r) => r.name);
+    const half = Math.ceil(names.length / 2);
+    drawStops(names.slice(0, half), xStart + 14, bendL, yLeft);
+    drawStops(names.slice(half), Math.max(bendR, cx + 64), xEnd, yRight);
   });
+  const linesSvg = tracksSvg + stopsSvg + trainsSvg;
 
   const avatarClip = avatarDataUri
     ? `<defs><clipPath id="hubAvatar"><circle cx="${cx}" cy="${cy}" r="40"/></clipPath></defs>
