@@ -61,24 +61,10 @@ const developer = {
   <source media="(prefers-color-scheme: light)" srcset="./assets/metro-stack-light.svg" />
   <img src="./assets/metro-stack-dark.svg" width="100%" alt="Language lines breakdown" />
 </picture>
-
-```text
-shishir786@github:~$ toolbox --list
-┌──────────────────────────────────────────────────────────┐
-│                   DEVELOPMENT TOOLKIT                    │
-├──────────────────────────────────────────────────────────┤
-│  LANGUAGES      : TypeScript · JavaScript · Python · PHP │
-│                   Java · C++ · C#                        │
-│  FRAMEWORKS     : Next.js · NestJS · Express.js          │
-│                   Node.js · Spring Boot                  │
-│  FRONTEND       : HTML5 · Tailwind CSS                   │
-│  DATABASES      : PostgreSQL · MySQL · MongoDB           │
-│                   Oracle · MariaDB                       │
-│  AI / DATA      : PyTorch · TensorFlow · Pandas          │
-│  SYSTEMS & TOOLS: Git · Linux · Arduino · MATLAB         │
-└──────────────────────────────────────────────────────────┘
-shishir786@github:~$ _
-```
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-toolkit-light.svg" />
+  <img src="./assets/metro-toolkit-dark.svg" width="100%" alt="Platform toolkit" />
+</picture>
 
 ## Timetable & Contribution pipeline
 

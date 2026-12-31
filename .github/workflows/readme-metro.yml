@@ -18,7 +18,7 @@ jobs:
           node-version: "22"
       - name: Generate Metro SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USERNAME: shishir786
         run: node scripts/generate-metro.mjs
       - name: Commit updated assets
