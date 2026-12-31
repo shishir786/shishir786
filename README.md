@@ -14,19 +14,11 @@
 
 ## Operating principles
 
-```typescript
-const developer = {
-  name: "Abdullah Shishir",
-  role: "Backend / Full-Stack Engineer",
-  company: "Startup",
-  university: "American International University Bangladesh (AIUB)",
-  degree: "Computer Science & Engineering",
-  location: "Dhaka, Bangladesh 🇧🇩",
-  email: "abdullahshishir786@gmail.com",
-  learning: ["Backend Engineering", "DevOps", "Data Analysis"],
-  funFact: "I am not funny 😉",
-};
-```
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-principles-light.svg" />
+  <img src="./assets/metro-principles-dark.svg" width="100%" alt="Operating principles" />
+</picture>
+
 
 ## Infrastructure shipped
 

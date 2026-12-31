@@ -238,7 +238,6 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   const cx = w / 2;
   const cy = 262;
 
-  // Left side = source code lines (languages), Right side = pinned projects (stations)
   const leftLines = d.topLangs.slice(0, 4);
   const rightProjects = (
     d.pinnedRepos.length ? d.pinnedRepos : d.repos
@@ -246,6 +245,9 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
   const leftYs = [148, 224, 304, 384];
   const rightYs = [148, 224, 304, 384];
+
+  const shortLang = (name = "") =>
+    name === "Jupyter Notebook" ? "JUPYTER" : truncate(name.toUpperCase(), 14);
 
   let svg = "";
 
@@ -257,13 +259,13 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     svg += `
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="${lang.color}" stroke-width="2.5"/>
-        <animateMotion dur="${7 + i * 1.2}s" begin="${i * 0.9}s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="${i * 2.2}s" repeatCount="indefinite" rotate="auto">
           <mpath href="#src-line-${i}"/>
         </animateMotion>
       </g>`;
     svg += `
       <rect x="28" y="${y - 15}" width="152" height="30" rx="15" fill="${lang.color}"/>
-      <text x="104" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(lang.name.toUpperCase(), 14))}</text>`;
+      <text x="104" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(shortLang(lang.name))}</text>`;
     svg += `
       <circle cx="282" cy="${y}" r="6" fill="${t.bg}" stroke="${lang.color}" stroke-width="3.5"/>
       <text x="282" y="${y - 13}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="${t.text}">${lang.pct}%</text>`;
@@ -276,21 +278,23 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       LANG_COLORS[repo.primaryLanguage?.name] ||
       t.lineColors[i % t.lineColors.length];
     const hubOffset = (i - 1.5) * 14;
-    const dPath = `M ${cx} ${cy} L 540 ${cy + hubOffset} L 612 ${y} L 772 ${y}`;
+    const dPath = `M ${cx} ${cy} L 540 ${cy + hubOffset} L 612 ${y} L 738 ${y}`;
     svg += `<path id="prj-line-${i}" d="${dPath}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
     svg += `
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
-        <animateMotion dur="${7.6 + i * 1.1}s" begin="${i * 1.1 + 0.4}s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="${i * 2.2 + 4.5}s" repeatCount="indefinite" rotate="auto">
           <mpath href="#prj-line-${i}"/>
         </animateMotion>
       </g>`;
     svg += `
-      <rect x="780" y="${y - 15}" width="152" height="30" rx="15" fill="${t.card}" stroke="${color}" stroke-width="2"/>
-      <text x="856" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${t.text}">${esc(truncate(repo.name, 16))}</text>`;
+      <rect x="746" y="${y - 15}" width="186" height="30" rx="15" fill="${t.card}" stroke="${color}" stroke-width="2"/>
+      <text x="839" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${t.text}">${esc(truncate(repo.name, 22))}</text>`;
     svg += `
-      <circle cx="678" cy="${y}" r="6" fill="${t.bg}" stroke="${color}" stroke-width="3.5"/>
-      <text x="678" y="${y - 13}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="${t.muted}">★ ${repo.stargazerCount}</text>`;
+      <circle cx="678" cy="${y}" r="6" fill="${t.bg}" stroke="${color}" stroke-width="3.5"/>`;
+    if (repo.stargazerCount > 0) {
+      svg += `<text x="678" y="${y - 13}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="${t.muted}">★ ${repo.stargazerCount}</text>`;
+    }
   });
 
   const avatarClip = avatarDataUri
@@ -421,6 +425,36 @@ function renderToolkit(t) {
 </svg>`;
 }
 
+function renderPrinciples(t) {
+  const w = 960;
+  const h = 236;
+  const rows = [
+    ["Role", "Backend / Full-Stack Engineer · Startup"],
+    ["Education", "B.Sc. in Computer Science & Engineering · AIUB"],
+    ["Location", "Dhaka, Bangladesh"],
+    ["Email", "abdullahshishir786@gmail.com"],
+    ["Learning", "Backend Engineering · DevOps · Data Analysis"],
+    ["Fun Fact", "I am not funny 😉"],
+  ];
+
+  const rowsSvg = rows
+    .map(([k, v], i) => {
+      const y = 74 + i * 26;
+      return `
+      <text x="28" y="${y}" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${t.accent}">${esc(k)}</text>
+      <text x="148" y="${y}" font-family="ui-monospace,monospace" font-size="12.5" fill="${t.text}">${esc(v)}</text>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
+  <circle cx="34" cy="30" r="10" fill="${t.accent}"/>
+  <text x="34" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">O</text>
+  <text x="52" y="34" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="${t.muted}">Operating Principles</text>
+  ${rowsSvg}
+</svg>`;
+}
+
 function renderLog(d, t) {
   const w = 960;
   const h = 190;
@@ -491,6 +525,10 @@ async function main() {
     fs.writeFileSync(
       path.join(OUT_DIR, `metro-toolkit-${mode}.svg`),
       renderToolkit(theme)
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `metro-principles-${mode}.svg`),
+      renderPrinciples(theme)
     );
     fs.writeFileSync(
       path.join(OUT_DIR, `metro-log-${mode}.svg`),
