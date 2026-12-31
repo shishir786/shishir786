@@ -4,7 +4,7 @@ import path from "node:path";
 const USERNAME = process.env.GH_USERNAME || "shishir786";
 const TOKEN = process.env.GITHUB_TOKEN;
 const BRAND = process.env.METRO_BRAND || "SHISHIR METRO";
-const MAX_MAP_LANGS = 4;
+const MAX_MAP_LANGS = 6;
 const MAX_LINE_STOPS = 6;
 const OUT_DIR = path.resolve("assets");
 
@@ -437,10 +437,12 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
   // Diagonals are always 45° through the hub, so only the track heights vary.
   const slots = [
-    { yLeft: 176, yRight: 313, dur: 12 },
-    { yLeft: 485, yRight: 494, dur: 13.2 },
-    { yLeft: 246, yRight: 222, dur: 14 },
-    { yLeft: 552, yRight: 403, dur: 14.8 },
+    { yLeft: 146, yRight: 313, dur: 12 },
+    { yLeft: 438, yRight: 559, dur: 13.2 },
+    { yLeft: 212, yRight: 235, dur: 14 },
+    { yLeft: 504, yRight: 481, dur: 14.8 },
+    { yLeft: 278, yRight: 157, dur: 15.6 },
+    { yLeft: 570, yRight: 403, dur: 16.5 },
   ];
   const pillX = 48;
   const pillW = 142;
