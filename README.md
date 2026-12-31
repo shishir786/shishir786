@@ -46,7 +46,7 @@ const developer = {
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/metro-card-2-light.svg" />
     <img src="./assets/metro-card-2-dark.svg" width="49%" alt="Station 03: employee-management-system-spring-boot" />
-  </picture>
+  </picture> 
 </a>
 <a href="https://github.com/shishir786/EMS-frontend-Next-Js">
   <picture>
