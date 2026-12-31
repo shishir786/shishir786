@@ -3,6 +3,8 @@ import path from "node:path";
 
 const USERNAME = process.env.GH_USERNAME || "shishir786";
 const TOKEN = process.env.GITHUB_TOKEN;
+const BRAND = process.env.METRO_BRAND || "SHISHIR METRO";
+const MAX_MAP_LANGS = 6;
 const OUT_DIR = path.resolve("assets");
 
 // Fallback order if pinnedItems is empty
@@ -57,10 +59,10 @@ const LANG_COLORS = {
   JavaScript: "#facc15",
   PHP: "#6366f1",
   Java: "#b4690e",
+  "C#": "#9b4f96",
   Python: "#3572a5",
   "C++": "#f34b7d",
   C: "#555555",
-  "C#": "#178600",
   HTML: "#e34c26",
   CSS: "#563d7c",
 };
@@ -79,6 +81,7 @@ const truncate = (s = "", max = 64) =>
 function makeBadge(name = "") {
   if (name === "TypeScript") return "TS";
   if (name === "JavaScript") return "JS";
+  if (name === "C#") return "CS";
   const clean = name.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   return clean.slice(0, 3) || "CODE";
 }
@@ -101,7 +104,7 @@ async function ghGraphQL(query, variables = {}) {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${TOKEN}`,
-      "User-Agent": "commit-metro-generator",
+      "User-Agent": "shishir-metro-generator",
     },
     body: JSON.stringify({ query, variables }),
   });
@@ -133,6 +136,7 @@ async function fetchData() {
               description
               url
               isPrivate
+              isFork
               stargazerCount
               forkCount
               owner { login }
@@ -147,6 +151,7 @@ async function fetchData() {
             description
             url
             isPrivate
+            isFork
             stargazerCount
             forkCount
             primaryLanguage { name color }
@@ -176,8 +181,10 @@ async function fetchData() {
   );
 
   const user = data.user;
-  const repos = user.repositories.nodes;
-  const pinnedRepos = (user.pinnedItems?.nodes || []).filter((r) => r && r.name);
+  const repos = user.repositories.nodes.filter((r) => !r.isFork);
+  const pinnedRepos = (user.pinnedItems?.nodes || []).filter(
+    (r) => r && r.name && !r.isFork
+  );
 
   let totalStars = 0;
   const langBytes = new Map();
@@ -190,7 +197,9 @@ async function fetchData() {
       const name = edge.node.name;
       if (EXCLUDED_LANGUAGES.has(name)) continue;
       langBytes.set(name, (langBytes.get(name) || 0) + edge.size);
-      if (edge.node.color && !LANG_COLORS[name]) langColors.set(name, edge.node.color);
+      if (edge.node.color && !LANG_COLORS[name]) {
+        langColors.set(name, edge.node.color);
+      }
     }
   }
 
@@ -242,12 +251,13 @@ async function fetchData() {
 
 function renderMetroMap(d, t, avatarDataUri = "") {
   const w = 1160;
-  const h = 560;
+  const h = 650;
   const cx = w / 2;
-  const cy = 308;
+  const cy = 358;
 
   const groups = new Map();
   for (const r of d.repos) {
+    if (r.isFork || EXCLUDED_REPOS.has(r.name)) continue;
     const lang = r.primaryLanguage?.name;
     if (!lang || EXCLUDED_LANGUAGES.has(lang)) continue;
     if (!groups.has(lang)) groups.set(lang, []);
@@ -255,6 +265,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   }
 
   for (const pin of d.pinnedRepos) {
+    if (pin.isFork || EXCLUDED_REPOS.has(pin.name)) continue;
     const lang = pin.primaryLanguage?.name;
     if (!lang || EXCLUDED_LANGUAGES.has(lang)) continue;
     const arr = groups.get(lang) || [];
@@ -264,78 +275,111 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
   const activeLangs = d.topLangs
     .filter((l) => !EXCLUDED_LANGUAGES.has(l.name))
-    .slice(0, 4);
+    .slice(0, MAX_MAP_LANGS);
 
   const slots = [
     {
       pillX: 48,
-      pillY: 132,
-      yLeft: 148,
-      xL1: 194,
+      pillY: 130,
+      yLeft: 146,
+      xL1: 190,
       xL2: 416,
       elbowL: 500,
-      hubY: cy - 36,
+      hubY: cy - 42,
       elbowR: 660,
       xR2: 1112,
-      yRight: 262,
+      yRight: 244,
       leftStops: [255, 365],
-      rightStops: [760, 915, 1045],
+      rightStops: [770, 925, 1052],
       dur: "12s",
       begin: "0s",
     },
     {
-      pillX: 110,
-      pillY: 212,
-      yLeft: 228,
-      xL1: 256,
+      pillX: 96,
+      pillY: 204,
+      yLeft: 220,
+      xL1: 238,
       xL2: 432,
-      elbowL: 514,
-      hubY: cy - 14,
-      elbowR: 674,
+      elbowL: 512,
+      hubY: cy - 22,
+      elbowR: 672,
       xR2: 1112,
-      yRight: 176,
+      yRight: 164,
       leftStops: [345],
       rightStops: [895],
-      dur: "13.5s",
-      begin: "3.4s",
+      dur: "13.2s",
+      begin: "2.2s",
     },
     {
       pillX: 48,
-      pillY: 418,
-      yLeft: 434,
-      xL1: 194,
-      xL2: 408,
-      elbowL: 508,
-      hubY: cy + 30,
-      elbowR: 652,
+      pillY: 280,
+      yLeft: 296,
+      xL1: 190,
+      xL2: 422,
+      elbowL: 504,
+      hubY: cy - 4,
+      elbowR: 664,
       xR2: 1112,
-      yRight: 446,
-      leftStops: [265, 368],
-      rightStops: [905],
-      dur: "14.5s",
-      begin: "6.8s",
+      yRight: 326,
+      leftStops: [305],
+      rightStops: [895],
+      dur: "14s",
+      begin: "4.6s",
     },
     {
-      pillX: 110,
-      pillY: 492,
-      yLeft: 508,
-      xL1: 256,
-      xL2: 396,
-      elbowL: 522,
-      hubY: cy + 44,
-      elbowR: 638,
+      pillX: 48,
+      pillY: 446,
+      yLeft: 462,
+      xL1: 190,
+      xL2: 412,
+      elbowL: 506,
+      hubY: cy + 20,
+      elbowR: 658,
       xR2: 1112,
-      yRight: 356,
-      leftStops: [332],
+      yRight: 434,
+      leftStops: [265, 368],
+      rightStops: [905],
+      dur: "14.8s",
+      begin: "7.1s",
+    },
+    {
+      pillX: 96,
+      pillY: 522,
+      yLeft: 538,
+      xL1: 238,
+      xL2: 404,
+      elbowL: 518,
+      hubY: cy + 38,
+      elbowR: 646,
+      xR2: 1112,
+      yRight: 528,
+      leftStops: [338],
       rightStops: [895],
-      dur: "15.5s",
-      begin: "10.2s",
+      dur: "15.6s",
+      begin: "9.5s",
+    },
+    {
+      pillX: 132,
+      pillY: 590,
+      yLeft: 606,
+      xL1: 274,
+      xL2: 392,
+      elbowL: 528,
+      hubY: cy + 52,
+      elbowR: 632,
+      xR2: 1112,
+      yRight: 606,
+      leftStops: [345],
+      rightStops: [895],
+      dur: "16.5s",
+      begin: "12s",
     },
   ];
 
   let linesSvg = "";
   activeLangs.forEach((langObj, idx) => {
     const spec = slots[idx];
+    if (!spec) return;
     const langName = langObj.name;
     const badge = makeBadge(langName);
     const reposForLang = [
@@ -354,7 +398,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       `L ${spec.elbowL} ${spec.hubY} L ${cx} ${cy} ` +
       `L ${spec.elbowR} ${spec.yRight} L ${spec.xR2} ${spec.yRight}`;
 
-    linesSvg += `<path id="metro-track-${idx}" d="${dPath}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
+    linesSvg += `<path id="metro-track-${idx}" d="${dPath}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
 
     linesSvg += `
       <g>
@@ -375,8 +419,8 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       if (!name) return;
       const above = sIdx % 2 === 0;
       linesSvg += `
-        <circle cx="${sx}" cy="${spec.yLeft}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.5"/>
-        <text x="${sx}" y="${above ? spec.yLeft - 17 : spec.yLeft + 27}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
+        <circle cx="${sx}" cy="${spec.yLeft}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
+        <text x="${sx}" y="${above ? spec.yLeft - 15 : spec.yLeft + 24}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
     });
 
     const rightRepos = reposForLang.slice(spec.leftStops.length);
@@ -385,8 +429,8 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       if (!name) return;
       const above = sIdx % 2 === 0;
       linesSvg += `
-        <circle cx="${sx}" cy="${spec.yRight}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.5"/>
-        <text x="${sx}" y="${above ? spec.yRight - 17 : spec.yRight + 27}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="${t.text}">${esc(truncate(name, 18))}</text>`;
+        <circle cx="${sx}" cy="${spec.yRight}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
+        <text x="${sx}" y="${above ? spec.yRight - 15 : spec.yRight + 24}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(truncate(name, 18))}</text>`;
     });
   });
 
@@ -397,7 +441,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="14" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
-  <text x="54" y="54" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#2ea043" letter-spacing="2.5">COMMIT METRO</text>
+  <text x="54" y="54" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#2ea043" letter-spacing="2.5">${esc(BRAND.toUpperCase())}</text>
   <text x="54" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="31" font-weight="800" fill="${t.text}">Every line is a language, every stop a project</text>
 
   ${linesSvg}
@@ -633,7 +677,7 @@ async function main() {
     });
   }
 
-  console.log(`Generated Commit Metro SVGs in ${OUT_DIR}`);
+  console.log(`Generated ${BRAND} SVGs in ${OUT_DIR}`);
 }
 
 main().catch((err) => {
