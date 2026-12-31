@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="152" viewBox="0 0 960 152">
-  <rect width="960" height="152" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="152" viewBox="0 0 1160 152">
+  <rect width="1160" height="152" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
   <circle cx="38" cy="34" r="11" fill="#0969da"/>
   <text x="38" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">M</text>
   <text x="58" y="38" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#59636e">Interchange</text>
