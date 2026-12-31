@@ -433,13 +433,16 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   const activeLangs = d.topLangs.slice(0, MAX_MAP_LANGS);
 
   const slots = [
-    { pillX: 48, pillY: 130, yLeft: 146, xL1: 190, xL2: 416, elbowL: 500, hubY: cy - 42, elbowR: 660, xR2: 1112, yRight: 244, leftStops: [255, 365], rightStops: [770, 925, 1052], dur: "12s", begin: "0s" },
-    { pillX: 96, pillY: 204, yLeft: 220, xL1: 238, xL2: 432, elbowL: 512, hubY: cy - 22, elbowR: 672, xR2: 1112, yRight: 164, leftStops: [345], rightStops: [895], dur: "13.2s", begin: "2.2s" },
+    { pillX: 48, pillY: 130, yLeft: 146, xL1: 190, xL2: 416, elbowL: 500, hubY: cy - 42, elbowR: 660, xR2: 1112, yRight: 164, leftStops: [255, 365], rightStops: [770, 925, 1052], dur: "12s", begin: "0s" },
+    { pillX: 96, pillY: 204, yLeft: 220, xL1: 238, xL2: 432, elbowL: 512, hubY: cy - 22, elbowR: 672, xR2: 1112, yRight: 244, leftStops: [345], rightStops: [895], dur: "13.2s", begin: "2.2s" },
     { pillX: 48, pillY: 280, yLeft: 296, xL1: 190, xL2: 422, elbowL: 504, hubY: cy - 4, elbowR: 664, xR2: 1112, yRight: 326, leftStops: [305], rightStops: [895], dur: "14s", begin: "4.6s" },
     { pillX: 48, pillY: 446, yLeft: 462, xL1: 190, xL2: 412, elbowL: 506, hubY: cy + 20, elbowR: 658, xR2: 1112, yRight: 434, leftStops: [265, 368], rightStops: [905], dur: "14.8s", begin: "7.1s" },
     { pillX: 96, pillY: 522, yLeft: 538, xL1: 238, xL2: 404, elbowL: 518, hubY: cy + 38, elbowR: 646, xR2: 1112, yRight: 528, leftStops: [338], rightStops: [895], dur: "15.6s", begin: "9.5s" },
     { pillX: 132, pillY: 590, yLeft: 606, xL1: 274, xL2: 392, elbowL: 528, hubY: cy + 52, elbowR: 632, xR2: 1112, yRight: 606, leftStops: [345], rightStops: [895], dur: "16.5s", begin: "12s" },
   ];
+
+  const usedRepos = new Set();
+  const pinnedNames = new Set(d.pinnedRepos.map((p) => p.name));
 
   let linesSvg = "";
   activeLangs.forEach((langObj, idx) => {
@@ -447,12 +450,20 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     if (!spec) return;
     const langName = langObj.name;
     const badge = makeBadge(langName);
+
+    const ownRepos = (groups.get(langName) || []).filter(
+      (name) => !usedRepos.has(name)
+    );
+    const ownPinned = ownRepos.filter((name) => pinnedNames.has(name));
+    const ownOther = ownRepos.filter((name) => !pinnedNames.has(name));
+    const fallbackRepos = d.repos
+      .map((r) => r.name)
+      .filter((name) => !usedRepos.has(name));
+
     const reposForLang = [
-      ...new Set([
-        ...(groups.get(langName) || []),
-        ...d.pinnedRepos.map((p) => p.name),
-      ]),
+      ...new Set([...ownPinned, ...ownOther, ...fallbackRepos]),
     ];
+
     const color =
       langObj.color ||
       LANG_COLORS[langName] ||
@@ -480,6 +491,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     spec.leftStops.forEach((sx, sIdx) => {
       const name = reposForLang[sIdx];
       if (!name) return;
+      usedRepos.add(name);
       const above = sIdx % 2 === 0;
       linesSvg += `
         <circle cx="${sx}" cy="${spec.yLeft}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
@@ -488,8 +500,9 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
     const rightRepos = reposForLang.slice(spec.leftStops.length);
     spec.rightStops.forEach((sx, sIdx) => {
-      const name = rightRepos[sIdx] || reposForLang[sIdx];
+      const name = rightRepos[sIdx];
       if (!name) return;
+      usedRepos.add(name);
       const above = sIdx % 2 === 0;
       linesSvg += `
         <circle cx="${sx}" cy="${spec.yRight}" r="6.5" fill="#0d1117" stroke="${color}" stroke-width="3.2"/>
@@ -637,13 +650,21 @@ function renderToolkit(t) {
   });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
-  <rect x="0" y="0" width="${w}" height="4" rx="2" fill="#2ea043"/>
-  <circle cx="34" cy="32" r="10" fill="#2ea043"/>
-  <text x="34" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">T</text>
-  <text x="52" y="36" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="${t.muted}">Platform Toolkit</text>
-  <text x="${w - 28}" y="36" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">${TOOLKIT.length} lines</text>
-  ${rows}
+  <defs>
+    <clipPath id="toolkitClip">
+      <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#toolkitClip)">
+    <rect x="0" y="0" width="${w}" height="${h}" fill="${t.card}"/>
+    <rect x="0" y="0" width="${w}" height="4" fill="#2ea043"/>
+    <circle cx="34" cy="32" r="10" fill="#2ea043"/>
+    <text x="34" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">T</text>
+    <text x="52" y="36" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="${t.muted}">Platform Toolkit</text>
+    <text x="${w - 28}" y="36" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">${TOOLKIT.length} lines</text>
+    ${rows}
+  </g>
+  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="none" stroke="${t.border}" stroke-width="1"/>
 </svg>`;
 }
 
