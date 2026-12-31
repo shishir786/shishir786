@@ -1,24 +1,111 @@
-<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=shishir786"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-map?username=shishir786&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/metro-map?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="Abdullah Shishir's repositories as a metro map, one line per language" />
-</picture></a>
+<!-- Header / Metro Map -->
+<a href="https://github.com/shishir786">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metro-map-light.svg" />
+    <img src="./assets/metro-map-dark.svg" width="100%" alt="Abdullah Shishir's repositories as a metro map, one line per language" />
+  </picture>
+</a>
 
+<!-- Interchange / About -->
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-about?username=shishir786&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/metro-about?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="About Abdullah Shishir: Full-stack developer I build things end to end, from clean UIs to the APIs behind them" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-about-light.svg" />
+  <img src="./assets/metro-about-dark.svg" width="100%" alt="About Abdullah Shishir: Backend / Full-Stack Engineer" />
 </picture>
 
-<a href="https://github.com/shishir786/dashboard-template-next"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=0&r=dashboard-template-next&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=0&r=dashboard-template-next&mode=dark&v=2026-11-11" width="49%" alt="dashboard-template-next: Admin-Dashboard template build on NextJs 16. Standard easy to implement dashboard. Component Used here from Shadcn" /></picture></a> <a href="https://github.com/shishir786/flexytache-website"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=1&r=flexytache-website&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=1&r=flexytache-website&mode=dark&v=2026-11-11" width="49%" alt="flexytache-website: A modern service marketplace platform built with Next.js 15, enabling users to discover and book services from verified providers. Features real-time notifications, multi-language support, and integrated payment processing." /></picture></a>
-<a href="https://github.com/shishir786/employee-management-system-spring-boot"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=2&r=employee-management-system-spring-boot&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=2&r=employee-management-system-spring-boot&mode=dark&v=2026-11-11" width="49%" alt="employee-management-system-spring-boot: A robust and extensible Employee Management System built with Spring Boot. Features include user authentication, employee and project management, leave tracking, and a RESTful API with interactive Swagger documentation. Ideal for HR teams, project managers, and developers seeking a modern Java-based solution." /></picture></a> <a href="https://github.com/shishir786/EMS-frontend-Next-Js"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=3&r=EMS-frontend-Next-Js&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=shishir786&i=3&r=EMS-frontend-Next-Js&mode=dark&v=2026-11-11" width="49%" alt="EMS-frontend-Next-Js: " /></picture></a>
+## Operating principles
+
+```typescript
+const developer = {
+  name: "Abdullah Shishir",
+  role: "Backend / Full-Stack Engineer",
+  company: "Startup",
+  university: "American International University Bangladesh (AIUB)",
+  degree: "Computer Science & Engineering",
+  location: "Dhaka, Bangladesh 🇧🇩",
+  email: "abdullahshishir786@gmail.com",
+  learning: ["Backend Engineering", "DevOps", "Data Analysis"],
+  funFact: "I am not funny 😉",
+};
+```
+
+## Infrastructure shipped
+
+<a href="https://github.com/shishir786/employee-management-system-Nest-Js">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metro-card-0-light.svg" />
+    <img src="./assets/metro-card-0-dark.svg" width="49%" alt="Station 01: employee-management-system-Nest-Js" />
+  </picture>
+</a>
+<a href="https://github.com/shishir786/dashboard-template-next">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metro-card-1-light.svg" />
+    <img src="./assets/metro-card-1-dark.svg" width="49%" alt="Station 02: dashboard-template-next" />
+  </picture>
+</a>
+<a href="https://github.com/shishir786/employee-management-system-spring-boot">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metro-card-2-light.svg" />
+    <img src="./assets/metro-card-2-dark.svg" width="49%" alt="Station 03: employee-management-system-spring-boot" />
+  </picture>
+</a>
+<a href="https://github.com/shishir786/EMS-frontend-Next-Js">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metro-card-3-light.svg" />
+    <img src="./assets/metro-card-3-dark.svg" width="49%" alt="Station 04: EMS-frontend-Next-Js" />
+  </picture>
+</a>
+
+## Lines & Platform toolkit
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-stack?username=shishir786&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/metro-stack?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="Languages: C, Python, C++, JavaScript, TypeScript, Roff" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-stack-light.svg" />
+  <img src="./assets/metro-stack-dark.svg" width="100%" alt="Language lines breakdown" />
 </picture>
+
+```text
+shishir786@github:~$ toolbox --list
+┌──────────────────────────────────────────────────────────┐
+│                   DEVELOPMENT TOOLKIT                    │
+├──────────────────────────────────────────────────────────┤
+│  LANGUAGES      : TypeScript · JavaScript · Python · PHP │
+│                   Java · C++ · C#                        │
+│  FRAMEWORKS     : Next.js · NestJS · Express.js          │
+│                   Node.js · Spring Boot                  │
+│  FRONTEND       : HTML5 · Tailwind CSS                   │
+│  DATABASES      : PostgreSQL · MySQL · MongoDB           │
+│                   Oracle · MariaDB                       │
+│  AI / DATA      : PyTorch · TensorFlow · Pandas          │
+│  SYSTEMS & TOOLS: Git · Linux · Arduino · MATLAB         │
+└──────────────────────────────────────────────────────────┘
+shishir786@github:~$ _
+```
+
+## Timetable & Contribution pipeline
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-log?username=shishir786&mode=light&v=2026-11-11" />
-  <img src="https://www.gitskins.com/api/section/metro-log?username=shishir786&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-log-light.svg" />
+  <img src="./assets/metro-log-dark.svg" width="100%" alt="Last 26 weeks of contributions, streak, and total commits" />
 </picture>
 
-<a href="https://github.com/shishir786">GitHub</a> · <a href="https://abdullahshishir.dpdns.org">Website</a>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shishir786/shishir786/output/github-snake-dark.svg" alt="GitHub contribution snake" />
+</p>
+
+---
+
+<p align="center">
+  <a href="https://github.com/shishir786">GitHub</a> ·
+  <a href="https://abdullahshishir.dpdns.org">Website</a> ·
+  <a href="https://linkedin.com/in/abdullah-shishir">LinkedIn</a> ·
+  <a href="https://twitter.com/a_shishir786">Twitter</a> ·
+  <a href="https://fb.com/abdullah.shishir786">Facebook</a> ·
+  <a href="https://instagram.com/abdullah__shishir">Instagram</a>
+</p>
+
+<p align="center">
+  <a href="mailto:abdullahshishir786@gmail.com">abdullahshishir786@gmail.com</a>
+</p>
+
+<p align="center">
+  <sub>Abdullah Shishir · Engineered with curiosity, shipped with consistency.</sub>
+</p>
