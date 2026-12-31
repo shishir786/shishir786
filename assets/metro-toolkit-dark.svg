@@ -1,47 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="338" viewBox="0 0 1160 338">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="338" viewBox="0 0 800 338">
   <defs>
     <clipPath id="toolkitClip">
-      <rect x="0.5" y="0.5" width="1159" height="337" rx="12"/>
+      <rect x="0.5" y="0.5" width="799" height="337" rx="12"/>
     </clipPath>
   </defs>
   <g clip-path="url(#toolkitClip)">
-    <rect x="0" y="0" width="1160" height="338" fill="#151b23"/>
-    <rect x="0" y="0" width="1160" height="4" fill="#2ea043"/>
+    <rect x="0" y="0" width="800" height="338" fill="#151b23"/>
+    <rect x="0" y="0" width="800" height="4" fill="#2ea043"/>
     <circle cx="34" cy="32" r="10" fill="#2ea043"/>
     <text x="34" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">T</text>
     <text x="52" y="36" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#8b949e">Platform Toolkit</text>
-    <text x="1132" y="36" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#8b949e">6 lines</text>
+    <text x="772" y="36" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#8b949e">6 lines</text>
     
     <rect x="28" y="58" width="132" height="28" rx="14" fill="#0d1117" stroke="#3b82f6" stroke-width="1.5"/>
     <circle cx="44" cy="72" r="4" fill="#3b82f6"/>
     <text x="99" y="76" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#3b82f6">LANGUAGES</text>
     <text x="180" y="76" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">TypeScript · JavaScript · Python · PHP · Java · C++ · C#</text>
-    <line x1="28" y1="95" x2="1132" y2="95" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
+    <line x1="28" y1="95" x2="772" y2="95" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
     <rect x="28" y="102" width="132" height="28" rx="14" fill="#0d1117" stroke="#facc15" stroke-width="1.5"/>
     <circle cx="44" cy="116" r="4" fill="#facc15"/>
     <text x="99" y="120" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#facc15">FRAMEWORKS</text>
     <text x="180" y="120" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">Next.js · NestJS · Express.js · Node.js · Spring Boot</text>
-    <line x1="28" y1="139" x2="1132" y2="139" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
+    <line x1="28" y1="139" x2="772" y2="139" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
     <rect x="28" y="146" width="132" height="28" rx="14" fill="#0d1117" stroke="#f97316" stroke-width="1.5"/>
     <circle cx="44" cy="160" r="4" fill="#f97316"/>
     <text x="99" y="164" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#f97316">FRONTEND</text>
     <text x="180" y="164" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">HTML5 · Tailwind CSS · Shadcn UI</text>
-    <line x1="28" y1="183" x2="1132" y2="183" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
+    <line x1="28" y1="183" x2="772" y2="183" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
     <rect x="28" y="190" width="132" height="28" rx="14" fill="#0d1117" stroke="#a855f7" stroke-width="1.5"/>
     <circle cx="44" cy="204" r="4" fill="#a855f7"/>
     <text x="99" y="208" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#a855f7">DATABASES</text>
     <text x="180" y="208" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">PostgreSQL · MySQL · MongoDB · Oracle · MariaDB</text>
-    <line x1="28" y1="227" x2="1132" y2="227" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
+    <line x1="28" y1="227" x2="772" y2="227" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
     <rect x="28" y="234" width="132" height="28" rx="14" fill="#0d1117" stroke="#14b8a6" stroke-width="1.5"/>
     <circle cx="44" cy="248" r="4" fill="#14b8a6"/>
     <text x="99" y="252" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#14b8a6">AI / DATA</text>
     <text x="180" y="252" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">PyTorch · TensorFlow · Pandas</text>
-    <line x1="28" y1="271" x2="1132" y2="271" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
+    <line x1="28" y1="271" x2="772" y2="271" stroke="#30363d" stroke-width="0.6" opacity="0.45"/>
     <rect x="28" y="278" width="132" height="28" rx="14" fill="#0d1117" stroke="#ec4899" stroke-width="1.5"/>
     <circle cx="44" cy="292" r="4" fill="#ec4899"/>
     <text x="99" y="296" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#ec4899">SYSTEMS</text>
     <text x="180" y="296" font-family="ui-monospace,monospace" font-size="12.5" fill="#e6edf3">Git · Linux · Docker · Arduino · MATLAB</text>
     
   </g>
-  <rect x="0.5" y="0.5" width="1159" height="337" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="799" height="337" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
 </svg>

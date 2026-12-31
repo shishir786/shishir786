@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="356" viewBox="0 0 1160 356">
-  <rect width="1160" height="356" rx="12" fill="#151b23" stroke="#30363d" stroke-width="1"/>
-  <rect x="0" y="0" width="1160" height="4" rx="2" fill="#c084fc"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="356" viewBox="0 0 800 356">
+  <rect width="800" height="356" rx="12" fill="#151b23" stroke="#30363d" stroke-width="1"/>
+  <rect x="0" y="0" width="800" height="4" rx="2" fill="#c084fc"/>
   <text x="34" y="52" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="800" fill="#c084fc">Your GitHub Stats</text>
-  <text x="1126" y="52" text-anchor="end" font-family="ui-monospace,monospace" font-size="11.5" fill="#8b949e">SHISHIR METRO · Live telemetry</text>
+  <text x="766" y="52" text-anchor="end" font-family="ui-monospace,monospace" font-size="11.5" fill="#8b949e">SHISHIR METRO · Live telemetry</text>
   
       <g transform="translate(34, 84)"><path fill="#ec88b6" d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12.1l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7L8 1.2z"/></g>
       <text x="62" y="96" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Total Stars Earned:</text>
-      <text x="770" y="96" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">18</text>
+      <text x="530" y="96" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">18</text>
       <g transform="translate(34, 114)"><circle cx="8" cy="8" r="3" fill="none" stroke="#ec88b6" stroke-width="2"/><line x1="1" y1="8" x2="5" y2="8" stroke="#ec88b6" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="8" x2="15" y2="8" stroke="#ec88b6" stroke-width="2" stroke-linecap="round"/></g>
       <text x="62" y="126" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Commits (Past Year):</text>
-      <text x="770" y="126" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">257</text>
+      <text x="530" y="126" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">258</text>
       <g transform="translate(34, 144)"><circle cx="4.5" cy="3.5" r="2" fill="none" stroke="#ec88b6" stroke-width="1.8"/><circle cx="4.5" cy="12.5" r="2" fill="none" stroke="#ec88b6" stroke-width="1.8"/><circle cx="11.5" cy="12.5" r="2" fill="none" stroke="#ec88b6" stroke-width="1.8"/><line x1="4.5" y1="5.5" x2="4.5" y2="10.5" stroke="#ec88b6" stroke-width="1.8"/><path d="M11.5 10.5V7a3 3 0 0 0-3-3H7" fill="none" stroke="#ec88b6" stroke-width="1.8"/></g>
       <text x="62" y="156" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Pull Requests:</text>
-      <text x="770" y="156" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">2</text>
+      <text x="530" y="156" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">2</text>
       <g transform="translate(34, 174)"><path fill="#ec88b6" d="M8.5 1.5c.3 2.1-.9 3.4-1.8 4.3-.6.6-.9 1.2-.9 1.8 0 .5.3.9.8.9.5 0 .9-.4.9-1.1 0-.5.2-1 .5-1.4 1.6 1.2 2.9 2.9 2.9 5 0 2.5-2 4.4-4.4 4.4S2 12.6 2 10.1c0-2.7 2.2-4.6 3.7-6.3.9-1 2.2-1.8 2.8-2.3z"/></g>
       <text x="62" y="186" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Current Streak:</text>
-      <text x="770" y="186" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">6 days</text>
+      <text x="530" y="186" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">6 days</text>
       <g transform="translate(34, 204)"><rect x="2" y="9" width="2.4" height="5" rx="1" fill="#ec88b6"/><rect x="6.8" y="5.5" width="2.4" height="8.5" rx="1" fill="#ec88b6"/><rect x="11.6" y="2.5" width="2.4" height="11.5" rx="1" fill="#ec88b6"/></g>
       <text x="62" y="216" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Weekly Contribution Trend:</text>
-      <text x="770" y="216" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">109</text>
+      <text x="530" y="216" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">110</text>
       <g transform="translate(34, 234)"><circle cx="8" cy="8" r="6" fill="none" stroke="#ec88b6" stroke-width="1.8"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="#ec88b6" stroke-width="1.8" stroke-linecap="round"/></g>
       <text x="62" y="246" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Avg Contributions / Day:</text>
-      <text x="770" y="246" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">8.3</text>
+      <text x="530" y="246" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">8.3</text>
       <g transform="translate(34, 264)"><path fill="#ec88b6" d="M4.5 2.5h7v4a3.5 3.5 0 0 1-7 0v-4zm-2 1H4v2.5A1.5 1.5 0 0 1 2.5 4.5zm9.5 0h1.5a1.5 1.5 0 0 1-1.5 1.5V3.5zM6.5 11h3v2H6.5zm-1.5 2h6v1.5H5z"/></g>
       <text x="62" y="276" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Activity Grade:</text>
-      <text x="770" y="276" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">B+</text>
+      <text x="530" y="276" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">B+</text>
       <g transform="translate(34, 294)"><polyline points="2,12 6,7.5 9.5,10 14,4" fill="none" stroke="#ec88b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
       <text x="62" y="306" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#e6edf3">Contributions (Past Year):</text>
-      <text x="770" y="306" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">3,080</text>
-  <circle cx="968" cy="205" r="68" fill="none" stroke="#21262d" stroke-width="11"/>
-  <circle cx="968" cy="205" r="68" fill="none" stroke="#c084fc" stroke-width="11" stroke-linecap="round" stroke-dasharray="247.8 427.3" transform="rotate(-90 968 205)"/>
-  <text x="968" y="209" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="30" font-weight="800" fill="#e6edf3">B+</text>
-  <text x="968" y="233" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="600" fill="#8b949e">58%</text>
+      <text x="530" y="306" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#e6edf3">3,081</text>
+  <circle cx="680" cy="205" r="68" fill="none" stroke="#21262d" stroke-width="11"/>
+  <circle cx="680" cy="205" r="68" fill="none" stroke="#c084fc" stroke-width="11" stroke-linecap="round" stroke-dasharray="247.8 427.3" transform="rotate(-90 680 205)"/>
+  <text x="680" y="209" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="30" font-weight="800" fill="#e6edf3">B+</text>
+  <text x="680" y="233" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="600" fill="#8b949e">58%</text>
 </svg>
