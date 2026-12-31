@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="328" viewBox="0 0 960 328">
+  <rect width="960" height="328" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="34" cy="30" r="10" fill="#2ea043"/>
+  <text x="34" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">T</text>
+  <text x="52" y="34" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#59636e">Platform Toolkit</text>
+  
+    <rect x="28" y="56" width="126" height="26" rx="13" fill="#eaeef2" stroke="#0969da" stroke-width="1.5"/>
+    <text x="91" y="73" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#0969da">LANGUAGES</text>
+    <text x="174" y="74" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">TypeScript · JavaScript · Python · PHP · Java · C++ · C#</text>
+    <rect x="28" y="98" width="126" height="26" rx="13" fill="#eaeef2" stroke="#d97706" stroke-width="1.5"/>
+    <text x="91" y="115" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#d97706">FRAMEWORKS</text>
+    <text x="174" y="116" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">Next.js · NestJS · Express.js · Node.js · Spring Boot</text>
+    <rect x="28" y="140" width="126" height="26" rx="13" fill="#eaeef2" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="91" y="157" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#ea580c">FRONTEND</text>
+    <text x="174" y="158" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">HTML5 · Tailwind CSS · Shadcn UI</text>
+    <rect x="28" y="182" width="126" height="26" rx="13" fill="#eaeef2" stroke="#7e22ce" stroke-width="1.5"/>
+    <text x="91" y="199" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#7e22ce">DATABASES</text>
+    <text x="174" y="200" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">PostgreSQL · MySQL · MongoDB · Oracle · MariaDB</text>
+    <rect x="28" y="224" width="126" height="26" rx="13" fill="#eaeef2" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="91" y="241" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#0d9488">AI / DATA</text>
+    <text x="174" y="242" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">PyTorch · TensorFlow · Pandas</text>
+    <rect x="28" y="266" width="126" height="26" rx="13" fill="#eaeef2" stroke="#db2777" stroke-width="1.5"/>
+    <text x="91" y="283" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#db2777">SYSTEMS</text>
+    <text x="174" y="284" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">Git · Linux · Docker · Arduino · MATLAB</text>
+</svg>
