@@ -6,6 +6,8 @@ const TOKEN = process.env.GITHUB_TOKEN;
 const BRAND = process.env.METRO_BRAND || "SHISHIR METRO";
 const MAX_MAP_LANGS = 6;
 const MAX_LINE_STOPS = 6;
+// GitHub shows panels ~850px wide; drawing them near that keeps text readable.
+const PANEL_W = 800;
 const OUT_DIR = path.resolve("assets");
 
 // Fallback order if pinnedItems is empty
@@ -366,7 +368,7 @@ function statIcon(kind, color) {
 }
 
 function renderStats(d, t) {
-  const w = 1160;
+  const w = PANEL_W;
   const h = 356;
   const { score, grade } = computeGrade(d);
 
@@ -387,14 +389,14 @@ function renderStats(d, t) {
       return `
       <g transform="translate(34, ${y - 12})">${statIcon(item.icon, t.statIcon)}</g>
       <text x="62" y="${y}" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="${t.text}">${esc(item.label)}</text>
-      <text x="770" y="${y}" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="${t.text}">${esc(item.value)}</text>`;
+      <text x="530" y="${y}" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="${t.text}">${esc(item.value)}</text>`;
     })
     .join("");
 
   const r = 68;
   const circ = 2 * Math.PI * r;
   const dash = (score / 100) * circ;
-  const ringCx = 968;
+  const ringCx = 680;
   const ringCy = 205;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -451,7 +453,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     { yLeft: 278, laneL: 14, yRight: 157, laneR: -14, dur: 15.6 },
     { yLeft: 570, laneL: 14, yRight: 403, laneR: -14, dur: 16.5 },
   ];
-  const charW = 6.4;
+  const charW = 8.5;
   const pillX = 48;
   const pillW = 142;
   const xStart = pillX + pillW;
@@ -486,7 +488,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
       <rect x="${pillX}" y="${pillY}" width="${pillW}" height="32" rx="16" fill="${color}"/>
       <rect x="${pillX + 9}" y="${pillY + 6}" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
       <text x="${pillX + 23}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="${color}">${esc(makeBadge(langName))}</text>
-      <text x="${pillX + 91}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.replace(" Notebook", "").toUpperCase(), 11))}</text>`;
+      <text x="${pillX + 91}" y="${pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="#0d1117">${esc(truncate(langName.replace(" Notebook", "").toUpperCase(), 11))}</text>`;
 
     // [lo, hi] is the room for labels; the bend side is tighter away from the hub,
     // where the neighbouring diagonals pass.
@@ -507,7 +509,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
         const label = truncate(name, Math.min(26, Math.floor(room / charW)));
         stopsSvg += `
       <circle cx="${x}" cy="${y}" r="7" fill="${t.bg}" stroke="${color}" stroke-width="3.2"/>
-      <text x="${x}" y="${above ? y - 16 : y + 25}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(label)}</text>`;
+      <text x="${x}" y="${above ? y - 16 : y + 28}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="600" fill="${t.text}">${esc(label)}</text>`;
       });
     };
 
@@ -516,7 +518,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
     const lenL = bendL - xStart;
     const lenR = xEnd - bendR;
     const nLeft = Math.max(1, Math.round((names.length * lenL) / (lenL + lenR)));
-    drawStops(names.slice(0, nLeft), xStart + 10, bendL, yLeft, true);
+    drawStops(names.slice(0, nLeft), xStart + 10, bendL - 26, yLeft, true);
     drawStops(names.slice(nLeft), bendR + 20, xEnd, yRight, false);
   });
   const linesSvg = tracksSvg + stopsSvg + trainsSvg;
@@ -528,7 +530,7 @@ function renderMetroMap(d, t, avatarDataUri = "") {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="14" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
-  <text x="54" y="54" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#2ea043" letter-spacing="2.5">${esc(BRAND.toUpperCase())}</text>
+  <text x="54" y="54" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#2ea043" letter-spacing="2.5">${esc(BRAND.toUpperCase())}</text>
   <text x="54" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="31" font-weight="800" fill="${t.text}">Every line is a language, every stop a project</text>
   ${linesSvg}
   <circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="#2ea043" stroke-width="2.5" opacity="0.55">
@@ -538,12 +540,12 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   <circle cx="${cx}" cy="${cy}" r="43" fill="${t.card}" stroke="#ffffff" stroke-width="3.5"/>
   ${avatarClip}
   <rect x="${cx - 64}" y="${cy + 50}" width="128" height="26" rx="13" fill="#0d1117" stroke="${t.border}"/>
-  <text x="${cx}" y="${cy + 68}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#e6edf3">@${esc(d.user.login)}</text>
+  <text x="${cx}" y="${cy + 69}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#e6edf3">@${esc(d.user.login)}</text>
 </svg>`;
 }
 
 function renderAbout(d, t) {
-  const w = 1160;
+  const w = PANEL_W;
   const h = 152;
   const name = d.user.name || d.user.login;
   const bio =
@@ -563,24 +565,24 @@ function renderAbout(d, t) {
   <text x="38" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">M</text>
   <text x="58" y="38" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="${t.muted}">Interchange</text>
   <text x="28" y="78" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="${t.text}">${esc(name)}</text>
-  <text x="28" y="106" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="${t.muted}">${esc(truncate(bio, 114))}</text>
+  <text x="28" y="106" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="${t.muted}">${esc(truncate(bio, 106))}</text>
   <text x="28" y="132" font-family="ui-monospace,monospace" font-size="12" fill="${t.muted}">${esc(meta)}</text>
 </svg>`;
 }
 
 function renderCard(repo, index, t) {
-  const w = 572;
-  const h = 168;
+  const w = 400;
+  const h = 187;
   const lang = repo?.primaryLanguage?.name || "Code";
   const langColor = LANG_COLORS[lang] || repo?.primaryLanguage?.color || t.accent;
-  const title = truncate(repo?.name || "Project", 40);
+  const title = truncate(repo?.name || "Project", 34);
   const stationLabel = isCollaboratorRepo(repo)
     ? `Station 0${index + 1} · Collab`
     : `Station 0${index + 1}`;
   const descLines = wrapText(
     repo?.description || "Pinned repository.",
-    64,
-    2
+    54,
+    3
   );
 
   const descSvg = descLines
@@ -606,28 +608,29 @@ function renderCard(repo, index, t) {
     <text x="${w - 74}" y="37" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${langColor}">${esc(truncate(lang, 12))}</text>
     <text x="24" y="74" font-family="system-ui,-apple-system,sans-serif" font-size="17.5" font-weight="700" fill="${t.text}">${esc(title)}</text>
     ${descSvg}
-    <line x1="24" y1="131" x2="${w - 24}" y2="131" stroke="${t.border}" stroke-width="0.75" opacity="0.55"/>
-    <text x="24" y="151" font-family="ui-monospace,monospace" font-size="11.5" fill="${t.muted}">★ ${repo?.stargazerCount ?? 0}   ⑂ ${repo?.forkCount ?? 0}   ● ${esc(lang)}</text>
+    <line x1="24" y1="150" x2="${w - 24}" y2="150" stroke="${t.border}" stroke-width="0.75" opacity="0.55"/>
+    <text x="24" y="170" font-family="ui-monospace,monospace" font-size="11.5" fill="${t.muted}">★ ${repo?.stargazerCount ?? 0}   ⑂ ${repo?.forkCount ?? 0}   ● ${esc(lang)}</text>
   </g>
   <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="none" stroke="${t.border}" stroke-width="1"/>
 </svg>`;
 }
 
 function renderStack(d, t) {
-  const w = 1160;
+  const w = PANEL_W;
   const rowH = 36;
+  const barMax = w - 270;
   const h = 76 + d.topLangs.length * rowH;
 
   let rows = "";
   d.topLangs.forEach((l, i) => {
     const y = 68 + i * rowH;
-    const barW = Math.max(12, Math.round((780 * l.pct) / 100));
+    const barW = Math.max(12, Math.round((barMax * l.pct) / 100));
     rows += `
     <circle cx="34" cy="${y + 6}" r="6" fill="${l.color}"/>
     <text x="52" y="${y + 10}" font-family="system-ui,sans-serif" font-size="13.5" font-weight="600" fill="${t.text}">${esc(l.name)}</text>
-    <rect x="215" y="${y - 1}" width="780" height="12" rx="6" fill="${t.track}"/>
-    <rect x="215" y="${y - 1}" width="${barW}" height="12" rx="6" fill="${l.color}"/>
-    <text x="1128" y="${y + 10}" text-anchor="end" font-family="ui-monospace,monospace" font-size="12.5" fill="${t.muted}">${l.pct}%</text>`;
+    <rect x="190" y="${y - 1}" width="${barMax}" height="12" rx="6" fill="${t.track}"/>
+    <rect x="190" y="${y - 1}" width="${barW}" height="12" rx="6" fill="${l.color}"/>
+    <text x="${w - 28}" y="${y + 10}" text-anchor="end" font-family="ui-monospace,monospace" font-size="12.5" fill="${t.muted}">${l.pct}%</text>`;
   });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -640,7 +643,7 @@ function renderStack(d, t) {
 }
 
 function renderToolkit(t) {
-  const w = 1160;
+  const w = PANEL_W;
   const rowH = 44;
   const h = 74 + TOOLKIT.length * rowH;
 
@@ -680,7 +683,7 @@ function renderToolkit(t) {
 }
 
 function renderPrinciples(t) {
-  const w = 1160;
+  const w = PANEL_W;
   const h = 236;
   const rows = [
     ["Role", "Backend / Full-Stack Engineer · Startup"],
@@ -710,7 +713,7 @@ function renderPrinciples(t) {
 }
 
 function renderLog(d, t) {
-  const w = 1160;
+  const w = PANEL_W;
   const h = 190;
   const cell = 14;
   const gap = 4;
@@ -726,7 +729,7 @@ function renderLog(d, t) {
     });
   });
 
-  const sx = 760;
+  const sx = 524;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
   <circle cx="34" cy="30" r="10" fill="${t.accent}"/>
@@ -737,8 +740,8 @@ function renderLog(d, t) {
   <text x="${sx}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.currentStreak} days</text>
   <text x="${sx}" y="124" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">LONGEST SERVICE</text>
   <text x="${sx}" y="146" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.longestStreak} days</text>
-  <text x="${sx + 205}" y="76" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">TRIPS THIS YEAR</text>
-  <text x="${sx + 205}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.totalContributions.toLocaleString("en-US")}</text>
+  <text x="${sx + 150}" y="76" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">TRIPS THIS YEAR</text>
+  <text x="${sx + 150}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.totalContributions.toLocaleString("en-US")}</text>
 </svg>`;
 }
 
