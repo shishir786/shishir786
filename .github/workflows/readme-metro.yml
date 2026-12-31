@@ -18,9 +18,16 @@ jobs:
           node-version: "22"
       - name: Generate Metro SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GH_USERNAME: shishir786
-        run: node scripts/generate-metro.mjs
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            export GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+            echo "Fallback: using GITHUB_TOKEN"
+          else
+            echo "Using GH_STATS_TOKEN"
+          fi
+          node scripts/generate-metro.mjs
       - name: Commit updated assets
         run: |
           git config user.name "github-actions[bot]"
