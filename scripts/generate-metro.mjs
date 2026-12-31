@@ -14,6 +14,7 @@ const FEATURED_REPOS = [
 ];
 
 const EXCLUDED_REPOS = new Set(["Train-journy-view-using-open-gl"]);
+const EXCLUDED_LANGUAGES = new Set(["Jupyter Notebook"]);
 
 const TOOLKIT = [
   { group: "Languages", items: "TypeScript · JavaScript · Python · PHP · Java · C++ · C#" },
@@ -52,17 +53,16 @@ const THEMES = {
 };
 
 const LANG_COLORS = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
+  TypeScript: "#3b82f6",
+  JavaScript: "#facc15",
+  PHP: "#6366f1",
+  Java: "#b4690e",
   Python: "#3572a5",
-  Java: "#b07219",
-  PHP: "#4f5d95",
   "C++": "#f34b7d",
   C: "#555555",
   "C#": "#178600",
   HTML: "#e34c26",
   CSS: "#563d7c",
-  "Jupyter Notebook": "#da5b0b",
 };
 
 const esc = (s = "") =>
@@ -75,6 +75,13 @@ const esc = (s = "") =>
 
 const truncate = (s = "", max = 64) =>
   s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+
+function makeBadge(name = "") {
+  if (name === "TypeScript") return "TS";
+  if (name === "JavaScript") return "JS";
+  const clean = name.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  return clean.slice(0, 3) || "CODE";
+}
 
 async function fetchAvatarBase64(url) {
   try {
@@ -181,8 +188,9 @@ async function fetchData() {
     if (EXCLUDED_REPOS.has(r.name)) continue;
     for (const edge of r.languages.edges) {
       const name = edge.node.name;
+      if (EXCLUDED_LANGUAGES.has(name)) continue;
       langBytes.set(name, (langBytes.get(name) || 0) + edge.size);
-      if (edge.node.color) langColors.set(name, edge.node.color);
+      if (edge.node.color && !LANG_COLORS[name]) langColors.set(name, edge.node.color);
     }
   }
 
@@ -193,7 +201,7 @@ async function fetchData() {
     .map(([name, bytes]) => ({
       name,
       pct: Math.max(1, Math.round((bytes / totalBytes) * 100)),
-      color: langColors.get(name) || LANG_COLORS[name] || "#6e7681",
+      color: LANG_COLORS[name] || langColors.get(name) || "#6e7681",
     }));
 
   const allDays = user.contributionsCollection.contributionCalendar.weeks.flatMap(
@@ -201,8 +209,8 @@ async function fetchData() {
   );
   let longestStreak = 0;
   let tempStreak = 0;
-  for (const d of allDays) {
-    if (d.contributionCount > 0) {
+  for (const day of allDays) {
+    if (day.contributionCount > 0) {
       tempStreak++;
       if (tempStreak > longestStreak) longestStreak = tempStreak;
     } else {
@@ -233,98 +241,181 @@ async function fetchData() {
 }
 
 function renderMetroMap(d, t, avatarDataUri = "") {
-  const w = 960;
-  const h = 470;
+  const w = 1160;
+  const h = 560;
   const cx = w / 2;
-  const cy = 262;
+  const cy = 308;
 
-  const leftLines = d.topLangs.slice(0, 4);
-  const rightProjects = (
-    d.pinnedRepos.length ? d.pinnedRepos : d.repos
-  ).slice(0, 4);
+  const groups = new Map();
+  for (const r of d.repos) {
+    const lang = r.primaryLanguage?.name;
+    if (!lang || EXCLUDED_LANGUAGES.has(lang)) continue;
+    if (!groups.has(lang)) groups.set(lang, []);
+    groups.get(lang).push(r.name);
+  }
 
-  const leftYs = [148, 224, 304, 384];
-  const rightYs = [148, 224, 304, 384];
+  for (const pin of d.pinnedRepos) {
+    const lang = pin.primaryLanguage?.name;
+    if (!lang || EXCLUDED_LANGUAGES.has(lang)) continue;
+    const arr = groups.get(lang) || [];
+    if (!arr.includes(pin.name)) arr.unshift(pin.name);
+    groups.set(lang, arr);
+  }
 
-  const shortLang = (name = "") =>
-    name === "Jupyter Notebook" ? "JUPYTER" : truncate(name.toUpperCase(), 14);
+  const activeLangs = d.topLangs
+    .filter((l) => !EXCLUDED_LANGUAGES.has(l.name))
+    .slice(0, 4);
 
-  let svg = "";
+  const slots = [
+    {
+      pillX: 48,
+      pillY: 132,
+      yLeft: 148,
+      xL1: 194,
+      xL2: 416,
+      elbowL: 500,
+      hubY: cy - 36,
+      elbowR: 660,
+      xR2: 1112,
+      yRight: 262,
+      leftStops: [255, 365],
+      rightStops: [760, 915, 1045],
+      dur: "12s",
+      begin: "0s",
+    },
+    {
+      pillX: 110,
+      pillY: 212,
+      yLeft: 228,
+      xL1: 256,
+      xL2: 432,
+      elbowL: 514,
+      hubY: cy - 14,
+      elbowR: 674,
+      xR2: 1112,
+      yRight: 176,
+      leftStops: [345],
+      rightStops: [895],
+      dur: "13.5s",
+      begin: "3.4s",
+    },
+    {
+      pillX: 48,
+      pillY: 418,
+      yLeft: 434,
+      xL1: 194,
+      xL2: 408,
+      elbowL: 508,
+      hubY: cy + 30,
+      elbowR: 652,
+      xR2: 1112,
+      yRight: 446,
+      leftStops: [265, 368],
+      rightStops: [905],
+      dur: "14.5s",
+      begin: "6.8s",
+    },
+    {
+      pillX: 110,
+      pillY: 492,
+      yLeft: 508,
+      xL1: 256,
+      xL2: 396,
+      elbowL: 522,
+      hubY: cy + 44,
+      elbowR: 638,
+      xR2: 1112,
+      yRight: 356,
+      leftStops: [332],
+      rightStops: [895],
+      dur: "15.5s",
+      begin: "10.2s",
+    },
+  ];
 
-  leftLines.forEach((lang, i) => {
-    const y = leftYs[i];
-    const hubOffset = (i - 1.5) * 14;
-    const dPath = `M 188 ${y} L 348 ${y} L 420 ${cy + hubOffset} L ${cx} ${cy}`;
-    svg += `<path id="src-line-${i}" d="${dPath}" fill="none" stroke="${lang.color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
-    svg += `
-      <g>
-        <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="${lang.color}" stroke-width="2.5"/>
-        <animateMotion dur="9s" begin="${i * 2.2}s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#src-line-${i}"/>
-        </animateMotion>
-      </g>`;
-    svg += `
-      <rect x="28" y="${y - 15}" width="152" height="30" rx="15" fill="${lang.color}"/>
-      <text x="104" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(shortLang(lang.name))}</text>`;
-    svg += `
-      <circle cx="282" cy="${y}" r="6" fill="${t.bg}" stroke="${lang.color}" stroke-width="3.5"/>
-      <text x="282" y="${y - 13}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="${t.text}">${lang.pct}%</text>`;
-  });
-
-  rightProjects.forEach((repo, i) => {
-    const y = rightYs[i];
+  let linesSvg = "";
+  activeLangs.forEach((langObj, idx) => {
+    const spec = slots[idx];
+    const langName = langObj.name;
+    const badge = makeBadge(langName);
+    const reposForLang = [
+      ...new Set([
+        ...(groups.get(langName) || []),
+        ...d.pinnedRepos.map((p) => p.name),
+      ]),
+    ];
     const color =
-      repo.primaryLanguage?.color ||
-      LANG_COLORS[repo.primaryLanguage?.name] ||
-      t.lineColors[i % t.lineColors.length];
-    const hubOffset = (i - 1.5) * 14;
-    const dPath = `M ${cx} ${cy} L 540 ${cy + hubOffset} L 612 ${y} L 738 ${y}`;
-    svg += `<path id="prj-line-${i}" d="${dPath}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
-    svg += `
+      langObj.color ||
+      LANG_COLORS[langName] ||
+      t.lineColors[idx % t.lineColors.length];
+
+    const dPath =
+      `M ${spec.xL1} ${spec.yLeft} L ${spec.xL2} ${spec.yLeft} ` +
+      `L ${spec.elbowL} ${spec.hubY} L ${cx} ${cy} ` +
+      `L ${spec.elbowR} ${spec.yRight} L ${spec.xR2} ${spec.yRight}`;
+
+    linesSvg += `<path id="metro-track-${idx}" d="${dPath}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>`;
+
+    linesSvg += `
       <g>
-        <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
-        <animateMotion dur="9s" begin="${i * 2.2 + 4.5}s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#prj-line-${i}"/>
+        <rect x="-15" y="-5.5" width="30" height="11" rx="5.5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
+        <animateMotion dur="${spec.dur}" begin="${spec.begin}" repeatCount="indefinite" rotate="auto">
+          <mpath href="#metro-track-${idx}"/>
         </animateMotion>
       </g>`;
-    svg += `
-      <rect x="746" y="${y - 15}" width="186" height="30" rx="15" fill="${t.card}" stroke="${color}" stroke-width="2"/>
-      <text x="839" y="${y + 4}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${t.text}">${esc(truncate(repo.name, 22))}</text>`;
-    svg += `
-      <circle cx="678" cy="${y}" r="6" fill="${t.bg}" stroke="${color}" stroke-width="3.5"/>`;
-    if (repo.stargazerCount > 0) {
-      svg += `<text x="678" y="${y - 13}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="${t.muted}">★ ${repo.stargazerCount}</text>`;
-    }
+
+    linesSvg += `
+      <rect x="${spec.pillX}" y="${spec.pillY}" width="142" height="32" rx="16" fill="${color}"/>
+      <rect x="${spec.pillX + 9}" y="${spec.pillY + 6}" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
+      <text x="${spec.pillX + 23}" y="${spec.pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="${color}">${esc(badge)}</text>
+      <text x="${spec.pillX + 91}" y="${spec.pillY + 20}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(truncate(langName.toUpperCase(), 11))}</text>`;
+
+    spec.leftStops.forEach((sx, sIdx) => {
+      const name = reposForLang[sIdx];
+      if (!name) return;
+      const above = sIdx % 2 === 0;
+      linesSvg += `
+        <circle cx="${sx}" cy="${spec.yLeft}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.5"/>
+        <text x="${sx}" y="${above ? spec.yLeft - 17 : spec.yLeft + 27}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="${t.text}">${esc(truncate(name, 15))}</text>`;
+    });
+
+    const rightRepos = reposForLang.slice(spec.leftStops.length);
+    spec.rightStops.forEach((sx, sIdx) => {
+      const name = rightRepos[sIdx] || reposForLang[sIdx];
+      if (!name) return;
+      const above = sIdx % 2 === 0;
+      linesSvg += `
+        <circle cx="${sx}" cy="${spec.yRight}" r="7" fill="#0d1117" stroke="${color}" stroke-width="3.5"/>
+        <text x="${sx}" y="${above ? spec.yRight - 17 : spec.yRight + 27}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="${t.text}">${esc(truncate(name, 18))}</text>`;
+    });
   });
 
   const avatarClip = avatarDataUri
-    ? `<defs><clipPath id="hubAvatar"><circle cx="${cx}" cy="${cy}" r="38"/></clipPath></defs>
-       <image href="${avatarDataUri}" x="${cx - 38}" y="${cy - 38}" width="76" height="76" clip-path="url(#hubAvatar)"/>`
+    ? `<defs><clipPath id="hubAvatar"><circle cx="${cx}" cy="${cy}" r="40"/></clipPath></defs>
+       <image href="${avatarDataUri}" x="${cx - 40}" y="${cy - 40}" width="80" height="80" clip-path="url(#hubAvatar)"/>`
     : `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${t.text}">@${esc(d.user.login)}</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="14" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
-  <text x="34" y="42" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#2ea043" letter-spacing="2">COMMIT METRO</text>
-  <text x="34" y="74" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="800" fill="${t.text}">Source code lines → Pinned projects</text>
-  <text x="34" y="104" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">SOURCE CODE</text>
-  <text x="926" y="104" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">PINNED STATIONS</text>
+  <text x="54" y="54" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#2ea043" letter-spacing="2.5">COMMIT METRO</text>
+  <text x="54" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="31" font-weight="800" fill="${t.text}">Every line is a language, every stop a project</text>
 
-  ${svg}
+  ${linesSvg}
 
-  <circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="#2ea043" stroke-width="2.5" opacity="0.55">
-    <animate attributeName="r" values="43;58;43" dur="3.2s" repeatCount="indefinite"/>
+  <circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="#2ea043" stroke-width="2.5" opacity="0.55">
+    <animate attributeName="r" values="46;62;46" dur="3.2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.65;0.08;0.65" dur="3.2s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="${cx}" cy="${cy}" r="41" fill="${t.card}" stroke="#ffffff" stroke-width="3.5"/>
+  <circle cx="${cx}" cy="${cy}" r="43" fill="${t.card}" stroke="#ffffff" stroke-width="3.5"/>
   ${avatarClip}
 
-  <rect x="${cx - 58}" y="${cy + 48}" width="116" height="25" rx="12.5" fill="${t.pillBg}" stroke="${t.border}"/>
-  <text x="${cx}" y="${cy + 65}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${t.text}">@${esc(d.user.login)}</text>
+  <rect x="${cx - 64}" y="${cy + 50}" width="128" height="26" rx="13" fill="#0d1117" stroke="${t.border}"/>
+  <text x="${cx}" y="${cy + 68}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#e6edf3">@${esc(d.user.login)}</text>
 </svg>`;
 }
 
 function renderAbout(d, t) {
-  const w = 960;
+  const w = 1160;
   const h = 152;
   const name = d.user.name || d.user.login;
   const bio =
@@ -344,22 +435,21 @@ function renderAbout(d, t) {
   <text x="38" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#ffffff">M</text>
   <text x="58" y="38" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="${t.muted}">Interchange</text>
   <text x="28" y="78" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="700" fill="${t.text}">${esc(name)}</text>
-  <text x="28" y="106" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="${t.muted}">${esc(truncate(bio, 96))}</text>
+  <text x="28" y="106" font-family="system-ui,-apple-system,sans-serif" font-size="14" fill="${t.muted}">${esc(truncate(bio, 114))}</text>
   <text x="28" y="132" font-family="ui-monospace,monospace" font-size="12" fill="${t.muted}">${esc(meta)}</text>
 </svg>`;
 }
 
 function renderCard(repo, index, t) {
-  const w = 472;
+  const w = 572;
   const h = 160;
   const lang = repo?.primaryLanguage?.name || "Code";
-  const langColor =
-    repo?.primaryLanguage?.color || LANG_COLORS[lang] || t.accent;
-  const title = truncate(repo?.name || "Project", 36);
+  const langColor = LANG_COLORS[lang] || repo?.primaryLanguage?.color || t.accent;
+  const title = truncate(repo?.name || "Project", 42);
   const desc = repo?.description || "Pinned repository.";
-  const line1 = desc.slice(0, 56);
+  const line1 = desc.slice(0, 68);
   const line2 =
-    desc.length > 56 ? truncate(desc.slice(56).trimStart(), 56) : "";
+    desc.length > 68 ? truncate(desc.slice(68).trimStart(), 68) : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
@@ -376,20 +466,21 @@ function renderCard(repo, index, t) {
 }
 
 function renderStack(d, t) {
-  const w = 960;
+  const w = 1160;
+  const filtered = d.topLangs.filter((l) => !EXCLUDED_LANGUAGES.has(l.name));
   const rowH = 36;
-  const h = 76 + d.topLangs.length * rowH;
+  const h = 76 + filtered.length * rowH;
 
   let rows = "";
-  d.topLangs.forEach((l, i) => {
+  filtered.forEach((l, i) => {
     const y = 68 + i * rowH;
-    const barW = Math.max(12, Math.round((610 * l.pct) / 100));
+    const barW = Math.max(12, Math.round((780 * l.pct) / 100));
     rows += `
     <circle cx="34" cy="${y + 6}" r="6" fill="${l.color}"/>
     <text x="52" y="${y + 10}" font-family="system-ui,sans-serif" font-size="13.5" font-weight="600" fill="${t.text}">${esc(l.name)}</text>
-    <rect x="215" y="${y - 1}" width="610" height="12" rx="6" fill="${t.track}"/>
+    <rect x="215" y="${y - 1}" width="780" height="12" rx="6" fill="${t.track}"/>
     <rect x="215" y="${y - 1}" width="${barW}" height="12" rx="6" fill="${l.color}"/>
-    <text x="928" y="${y + 10}" text-anchor="end" font-family="ui-monospace,monospace" font-size="12.5" fill="${t.muted}">${l.pct}%</text>`;
+    <text x="1128" y="${y + 10}" text-anchor="end" font-family="ui-monospace,monospace" font-size="12.5" fill="${t.muted}">${l.pct}%</text>`;
   });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -402,7 +493,7 @@ function renderStack(d, t) {
 }
 
 function renderToolkit(t) {
-  const w = 960;
+  const w = 1160;
   const rowH = 42;
   const h = 76 + TOOLKIT.length * rowH;
 
@@ -426,7 +517,7 @@ function renderToolkit(t) {
 }
 
 function renderPrinciples(t) {
-  const w = 960;
+  const w = 1160;
   const h = 236;
   const rows = [
     ["Role", "Backend / Full-Stack Engineer · Startup"],
@@ -456,7 +547,7 @@ function renderPrinciples(t) {
 }
 
 function renderLog(d, t) {
-  const w = 960;
+  const w = 1160;
   const h = 190;
   const cell = 14;
   const gap = 4;
@@ -472,7 +563,7 @@ function renderLog(d, t) {
     });
   });
 
-  const sx = 600;
+  const sx = 760;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
   <circle cx="34" cy="30" r="10" fill="${t.accent}"/>
@@ -483,8 +574,8 @@ function renderLog(d, t) {
   <text x="${sx}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.currentStreak} days</text>
   <text x="${sx}" y="124" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">LONGEST SERVICE</text>
   <text x="${sx}" y="146" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.longestStreak} days</text>
-  <text x="${sx + 185}" y="76" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">TRIPS THIS YEAR</text>
-  <text x="${sx + 185}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.totalContributions.toLocaleString("en-US")}</text>
+  <text x="${sx + 205}" y="76" font-family="ui-monospace,monospace" font-size="11" fill="${t.muted}">TRIPS THIS YEAR</text>
+  <text x="${sx + 205}" y="98" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="${t.text}">${d.totalContributions.toLocaleString("en-US")}</text>
 </svg>`;
 }
 
