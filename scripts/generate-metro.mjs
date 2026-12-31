@@ -546,7 +546,7 @@ function renderAbout(d, t) {
 
 function renderCard(repo, index, t) {
   const w = 572;
-  const h = 166;
+  const h = 168;
   const lang = repo?.primaryLanguage?.name || "Code";
   const langColor = LANG_COLORS[lang] || repo?.primaryLanguage?.color || t.accent;
   const title = truncate(repo?.name || "Project", 40);
@@ -562,22 +562,30 @@ function renderCard(repo, index, t) {
   const descSvg = descLines
     .map(
       (line, i) =>
-        `<text x="24" y="${98 + i * 19}" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="${t.muted}">${esc(line)}</text>`
+        `<text x="24" y="${99 + i * 19}" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="${t.muted}">${esc(line)}</text>`
     )
     .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
-  <rect x="0" y="0" width="${w}" height="4" rx="2" fill="${langColor}" opacity="0.9"/>
-  <circle cx="30" cy="33" r="10" fill="${langColor}"/>
-  <text x="30" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0d1117">M</text>
-  <text x="48" y="37" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="${t.muted}">${esc(stationLabel)}</text>
-  <rect x="${w - 124}" y="21" width="100" height="23" rx="11.5" fill="${t.track}" stroke="${langColor}" stroke-width="1"/>
-  <text x="${w - 74}" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${langColor}">${esc(truncate(lang, 12))}</text>
-  <text x="24" y="73" font-family="system-ui,-apple-system,sans-serif" font-size="17.5" font-weight="700" fill="${t.text}">${esc(title)}</text>
-  ${descSvg}
-  <line x1="24" y1="128" x2="${w - 24}" y2="128" stroke="${t.border}" stroke-width="0.75" opacity="0.6"/>
-  <text x="24" y="148" font-family="ui-monospace,monospace" font-size="11.5" fill="${t.muted}">★ ${repo?.stargazerCount ?? 0}   ⑂ ${repo?.forkCount ?? 0}   ● ${esc(lang)}</text>
+  <defs>
+    <clipPath id="cardClip-${index}">
+      <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip-${index})">
+    <rect x="0" y="0" width="${w}" height="${h}" fill="${t.card}"/>
+    <rect x="0" y="0" width="${w}" height="4" fill="${langColor}"/>
+    <circle cx="30" cy="34" r="10" fill="${langColor}"/>
+    <text x="30" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0d1117">M</text>
+    <text x="48" y="38" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="${t.muted}">${esc(stationLabel)}</text>
+    <rect x="${w - 124}" y="22" width="100" height="23" rx="11.5" fill="${t.track}" stroke="${langColor}" stroke-width="1"/>
+    <text x="${w - 74}" y="37" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="${langColor}">${esc(truncate(lang, 12))}</text>
+    <text x="24" y="74" font-family="system-ui,-apple-system,sans-serif" font-size="17.5" font-weight="700" fill="${t.text}">${esc(title)}</text>
+    ${descSvg}
+    <line x1="24" y1="131" x2="${w - 24}" y2="131" stroke="${t.border}" stroke-width="0.75" opacity="0.55"/>
+    <text x="24" y="151" font-family="ui-monospace,monospace" font-size="11.5" fill="${t.muted}">★ ${repo?.stargazerCount ?? 0}   ⑂ ${repo?.forkCount ?? 0}   ● ${esc(lang)}</text>
+  </g>
+  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="none" stroke="${t.border}" stroke-width="1"/>
 </svg>`;
 }
 
