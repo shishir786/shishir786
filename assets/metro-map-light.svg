@@ -8,17 +8,17 @@
   <path id="src-line-0" d="M 188 148 L 348 148 L 420 241 L 480 262" fill="none" stroke="#DA5B0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#DA5B0B" stroke-width="2.5"/>
-        <animateMotion dur="7s" begin="0s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="auto">
           <mpath href="#src-line-0"/>
         </animateMotion>
       </g>
       <rect x="28" y="133" width="152" height="30" rx="15" fill="#DA5B0B"/>
-      <text x="104" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JUPYTER NOTEB…</text>
+      <text x="104" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JUPYTER</text>
       <circle cx="282" cy="148" r="6" fill="#ffffff" stroke="#DA5B0B" stroke-width="3.5"/>
       <text x="282" y="135" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1f2328">57%</text><path id="src-line-1" d="M 188 224 L 348 224 L 420 255 L 480 262" fill="none" stroke="#3178c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#3178c6" stroke-width="2.5"/>
-        <animateMotion dur="8.2s" begin="0.9s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="2.2s" repeatCount="indefinite" rotate="auto">
           <mpath href="#src-line-1"/>
         </animateMotion>
       </g>
@@ -28,7 +28,7 @@
       <text x="282" y="211" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1f2328">21%</text><path id="src-line-2" d="M 188 304 L 348 304 L 420 269 L 480 262" fill="none" stroke="#f1e05a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#f1e05a" stroke-width="2.5"/>
-        <animateMotion dur="9.4s" begin="1.8s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="4.4s" repeatCount="indefinite" rotate="auto">
           <mpath href="#src-line-2"/>
         </animateMotion>
       </g>
@@ -38,54 +38,50 @@
       <text x="282" y="291" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1f2328">11%</text><path id="src-line-3" d="M 188 384 L 348 384 L 420 283 L 480 262" fill="none" stroke="#3572A5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#3572A5" stroke-width="2.5"/>
-        <animateMotion dur="10.6s" begin="2.7s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="6.6000000000000005s" repeatCount="indefinite" rotate="auto">
           <mpath href="#src-line-3"/>
         </animateMotion>
       </g>
       <rect x="28" y="369" width="152" height="30" rx="15" fill="#3572A5"/>
       <text x="104" y="388" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">PYTHON</text>
       <circle cx="282" cy="384" r="6" fill="#ffffff" stroke="#3572A5" stroke-width="3.5"/>
-      <text x="282" y="371" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1f2328">5%</text><path id="prj-line-0" d="M 480 262 L 540 241 L 612 148 L 772 148" fill="none" stroke="#3178c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+      <text x="282" y="371" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#1f2328">5%</text><path id="prj-line-0" d="M 480 262 L 540 241 L 612 148 L 738 148" fill="none" stroke="#3178c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#3178c6" stroke-width="2.5"/>
-        <animateMotion dur="7.6s" begin="0.4s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="4.5s" repeatCount="indefinite" rotate="auto">
           <mpath href="#prj-line-0"/>
         </animateMotion>
       </g>
-      <rect x="780" y="133" width="152" height="30" rx="15" fill="#f6f8fa" stroke="#3178c6" stroke-width="2"/>
-      <text x="856" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">dashboard-templ…</text>
-      <circle cx="678" cy="148" r="6" fill="#ffffff" stroke="#3178c6" stroke-width="3.5"/>
-      <text x="678" y="135" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#59636e">★ 0</text><path id="prj-line-1" d="M 480 262 L 540 255 L 612 224 L 772 224" fill="none" stroke="#f1e05a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+      <rect x="746" y="133" width="186" height="30" rx="15" fill="#f6f8fa" stroke="#3178c6" stroke-width="2"/>
+      <text x="839" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">dashboard-template-ne…</text>
+      <circle cx="678" cy="148" r="6" fill="#ffffff" stroke="#3178c6" stroke-width="3.5"/><path id="prj-line-1" d="M 480 262 L 540 255 L 612 224 L 738 224" fill="none" stroke="#f1e05a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#f1e05a" stroke-width="2.5"/>
-        <animateMotion dur="8.7s" begin="1.5s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="6.7s" repeatCount="indefinite" rotate="auto">
           <mpath href="#prj-line-1"/>
         </animateMotion>
       </g>
-      <rect x="780" y="209" width="152" height="30" rx="15" fill="#f6f8fa" stroke="#f1e05a" stroke-width="2"/>
-      <text x="856" y="228" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">flexytache-webs…</text>
-      <circle cx="678" cy="224" r="6" fill="#ffffff" stroke="#f1e05a" stroke-width="3.5"/>
-      <text x="678" y="211" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#59636e">★ 0</text><path id="prj-line-2" d="M 480 262 L 540 269 L 612 304 L 772 304" fill="none" stroke="#e34c26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+      <rect x="746" y="209" width="186" height="30" rx="15" fill="#f6f8fa" stroke="#f1e05a" stroke-width="2"/>
+      <text x="839" y="228" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">flexytache-website</text>
+      <circle cx="678" cy="224" r="6" fill="#ffffff" stroke="#f1e05a" stroke-width="3.5"/><path id="prj-line-2" d="M 480 262 L 540 269 L 612 304 L 738 304" fill="none" stroke="#e34c26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#e34c26" stroke-width="2.5"/>
-        <animateMotion dur="9.8s" begin="2.6s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="8.9s" repeatCount="indefinite" rotate="auto">
           <mpath href="#prj-line-2"/>
         </animateMotion>
       </g>
-      <rect x="780" y="289" width="152" height="30" rx="15" fill="#f6f8fa" stroke="#e34c26" stroke-width="2"/>
-      <text x="856" y="308" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">employee-manage…</text>
-      <circle cx="678" cy="304" r="6" fill="#ffffff" stroke="#e34c26" stroke-width="3.5"/>
-      <text x="678" y="291" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#59636e">★ 0</text><path id="prj-line-3" d="M 480 262 L 540 283 L 612 384 L 772 384" fill="none" stroke="#3178c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+      <rect x="746" y="289" width="186" height="30" rx="15" fill="#f6f8fa" stroke="#e34c26" stroke-width="2"/>
+      <text x="839" y="308" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">employee-management-s…</text>
+      <circle cx="678" cy="304" r="6" fill="#ffffff" stroke="#e34c26" stroke-width="3.5"/><path id="prj-line-3" d="M 480 262 L 540 283 L 612 384 L 738 384" fill="none" stroke="#3178c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
       <g>
         <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff" stroke="#3178c6" stroke-width="2.5"/>
-        <animateMotion dur="10.9s" begin="3.7s" repeatCount="indefinite" rotate="auto">
+        <animateMotion dur="9s" begin="11.100000000000001s" repeatCount="indefinite" rotate="auto">
           <mpath href="#prj-line-3"/>
         </animateMotion>
       </g>
-      <rect x="780" y="369" width="152" height="30" rx="15" fill="#f6f8fa" stroke="#3178c6" stroke-width="2"/>
-      <text x="856" y="388" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">EMS-frontend-Ne…</text>
+      <rect x="746" y="369" width="186" height="30" rx="15" fill="#f6f8fa" stroke="#3178c6" stroke-width="2"/>
+      <text x="839" y="388" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#1f2328">EMS-frontend-Next-Js</text>
       <circle cx="678" cy="384" r="6" fill="#ffffff" stroke="#3178c6" stroke-width="3.5"/>
-      <text x="678" y="371" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#59636e">★ 0</text>
 
   <circle cx="480" cy="262" r="48" fill="none" stroke="#2ea043" stroke-width="2.5" opacity="0.55">
     <animate attributeName="r" values="43;58;43" dur="3.2s" repeatCount="indefinite"/>

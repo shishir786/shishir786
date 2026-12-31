@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236">
+  <rect width="960" height="236" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="34" cy="30" r="10" fill="#0969da"/>
+  <text x="34" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">O</text>
+  <text x="52" y="34" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#59636e">Operating Principles</text>
+  
+      <text x="28" y="74" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Role</text>
+      <text x="148" y="74" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">Backend / Full-Stack Engineer · Startup</text>
+      <text x="28" y="100" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Education</text>
+      <text x="148" y="100" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">B.Sc. in Computer Science &amp; Engineering · AIUB</text>
+      <text x="28" y="126" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Location</text>
+      <text x="148" y="126" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">Dhaka, Bangladesh</text>
+      <text x="28" y="152" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Email</text>
+      <text x="148" y="152" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">abdullahshishir786@gmail.com</text>
+      <text x="28" y="178" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Learning</text>
+      <text x="148" y="178" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">Backend Engineering · DevOps · Data Analysis</text>
+      <text x="28" y="204" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#0969da">Fun Fact</text>
+      <text x="148" y="204" font-family="ui-monospace,monospace" font-size="12.5" fill="#1f2328">I am not funny 😉</text>
+</svg>
