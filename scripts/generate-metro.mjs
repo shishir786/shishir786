@@ -19,7 +19,7 @@ const FEATURED_REPOS = [
 ];
 
 const EXCLUDED_REPOS = new Set(["Train-journy-view-using-open-gl"]);
-const EXCLUDED_LANGS = new Set(["HTML"]);
+const EXCLUDED_LANGS = new Set(["HTML", "EJS"]);
 const TIE_BREAK_LANG = "Dart"; // wins a map line over languages with as many repos
 
 const TOOLKIT = [
