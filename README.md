@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<img src="https://raw.githubusercontent.com/shishir786/shishir786/main/assets/metro-about-dark.svg" width="1" height="14" alt="" />
+<br />
 
 <p>
   <picture>
@@ -27,7 +27,6 @@
     <img src="./assets/metro-toolkit-dark.svg" width="100%" alt="Platform toolkit" />
   </picture>
 </p>
-
 
 <table width="100%" cellspacing="8" cellpadding="0">
   <tr>
@@ -60,8 +59,6 @@
   </tr>
 </table>
 
-
-
 <p>
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/metro-stack-light.svg" />
@@ -82,4 +79,3 @@
     <img src="./assets/metro-stats-dark.svg" width="100%" alt="Your GitHub Stats" />
   </picture>
 </p>
-
