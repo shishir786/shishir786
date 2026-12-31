@@ -413,14 +413,12 @@ function renderMetroMap(d, t, avatarDataUri = "") {
   const cx = w / 2;
   const cy = 358;
 
-  // Only the user's own public projects, pinned ones first.
+  // Every repo the token can see (private and collab included), pinned ones first.
   const repos = new Map(
     [...d.pinnedRepos, ...d.repos]
       .filter(
         (r) =>
           r.primaryLanguage &&
-          !r.isPrivate &&
-          !isCollaboratorRepo(r) &&
           r.name.toLowerCase() !== USERNAME.toLowerCase()
       )
       .map((r) => [r.name, r])
