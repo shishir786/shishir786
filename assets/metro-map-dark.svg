@@ -3,82 +3,82 @@
   <text x="54" y="54" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="#2ea043" letter-spacing="2.5">SHISHIR METRO</text>
   <text x="54" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="31" font-weight="800" fill="#e6edf3">Every line is a language, every stop a project</text>
   
-      <path id="metro-track-0" d="M 190 146 L 368 146 L 580 358 L 625 313 L 1112 313" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="metro-track-1" d="M 190 438 L 500 438 L 580 358 L 781 559 L 1112 559" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="metro-track-2" d="M 190 212 L 434 212 L 580 358 L 703 235 L 1112 235" fill="none" stroke="#6366f1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="metro-track-3" d="M 190 504 L 434 504 L 580 358 L 703 481 L 1112 481" fill="none" stroke="#b4690e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="metro-track-4" d="M 190 278 L 500 278 L 580 358 L 781 157 L 1112 157" fill="none" stroke="#e34c26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="metro-track-5" d="M 190 570 L 368 570 L 580 358 L 625 403 L 1112 403" fill="none" stroke="#da5b0b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-0" d="M 190 146 L 362 146 Q 382 146 396 160 L 580 344 L 580 372 L 625 327 Q 639 313 659 313 L 1112 313" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-1" d="M 190 438 L 466 438 Q 486 438 500 424 L 580 344 L 580 372 L 753 545 Q 767 559 787 559 L 1112 559" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-2" d="M 190 212 L 414 212 Q 434 212 448 226 L 580 358 L 580 358 L 689 249 Q 703 235 723 235 L 1112 235" fill="none" stroke="#6366f1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-3" d="M 190 504 L 414 504 Q 434 504 448 490 L 580 358 L 580 358 L 689 467 Q 703 481 723 481 L 1112 481" fill="none" stroke="#b4690e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-4" d="M 190 278 L 466 278 Q 486 278 500 292 L 580 372 L 580 344 L 753 171 Q 767 157 787 157 L 1112 157" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="metro-track-5" d="M 190 570 L 362 570 Q 382 570 396 556 L 580 372 L 580 344 L 625 389 Q 639 403 659 403 L 1112 403" fill="none" stroke="#a91e50" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="48" y="130" width="142" height="32" rx="16" fill="#3b82f6"/>
       <rect x="57" y="136" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
       <text x="71" y="150" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#3b82f6">TS</text>
       <text x="139" y="150" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">TYPESCRIPT</text>
-      <circle cx="231" cy="146" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="231" y="131" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">dashboard-temp…</text>
-      <circle cx="286" cy="146" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="286" y="170" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">EMS-frontend-N…</text>
-      <circle cx="341" cy="146" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="341" y="131" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">megy-ai-landin…</text>
-      <circle cx="722" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="722" y="298" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Megy-ai-backend</text>
-      <circle cx="878" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="878" y="337" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">instagram-copy…</text>
-      <circle cx="1034" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
-      <text x="1034" y="298" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">obaknil-admin-…</text>
+      <circle cx="246" cy="146" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="246" y="130" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">dashboard-template-n…</text>
+      <circle cx="337" cy="146" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="337" y="171" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">EMS-frontend-N…</text>
+      <circle cx="716" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="716" y="297" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">megy-ai-landing-pa…</text>
+      <circle cx="829" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="829" y="338" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Megy-ai-backend</text>
+      <circle cx="942" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="942" y="297" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">instagram-copyright-check…</text>
+      <circle cx="1055" cy="313" r="7" fill="#0d1117" stroke="#3b82f6" stroke-width="3.2"/>
+      <text x="1055" y="338" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">obaknil-admin-dashboard</text>
       <rect x="48" y="422" width="142" height="32" rx="16" fill="#facc15"/>
       <rect x="57" y="428" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
       <text x="71" y="442" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#facc15">JS</text>
       <text x="139" y="442" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JAVASCRIPT</text>
-      <circle cx="253" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="253" y="462" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-web…</text>
-      <circle cx="352" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="352" y="423" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-das…</text>
-      <circle cx="451" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="451" y="462" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">chef-starz</text>
-      <circle cx="836" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="836" y="583" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-bac…</text>
-      <circle cx="947" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="947" y="544" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">manCanCleanToo…</text>
-      <circle cx="1057" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
-      <text x="1057" y="583" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">instagram-copy…</text>
+      <circle cx="248" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="248" y="463" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-website</text>
+      <circle cx="343" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="343" y="422" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-dashboard</text>
+      <circle cx="438" cy="438" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="438" y="463" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">chef-starz</text>
+      <circle cx="841" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="841" y="584" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">flexytache-backend</text>
+      <circle cx="950" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="950" y="543" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">manCanCleanToo-Admin-Dash…</text>
+      <circle cx="1058" cy="559" r="7" fill="#0d1117" stroke="#facc15" stroke-width="3.2"/>
+      <text x="1058" y="584" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">instagram-copyright-check…</text>
       <rect x="48" y="196" width="142" height="32" rx="16" fill="#6366f1"/>
       <rect x="57" y="202" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
       <text x="71" y="216" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#6366f1">PHP</text>
       <text x="139" y="216" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">PHP</text>
-      <circle cx="262" cy="212" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
-      <text x="262" y="197" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Online-Tech-Sh…</text>
-      <circle cx="377" cy="212" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
-      <text x="377" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Tour-Data-Coll…</text>
-      <circle cx="805" cy="235" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
-      <text x="805" y="220" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">library_book_b…</text>
-      <circle cx="1010" cy="235" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
-      <text x="1010" y="259" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">online_tech_sh…</text>
+      <circle cx="317" cy="212" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
+      <text x="317" y="196" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Online-Tech-Shop</text>
+      <circle cx="788" cy="235" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
+      <text x="788" y="219" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Tour-Data-Collect</text>
+      <circle cx="918" cy="235" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
+      <text x="918" y="260" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">library_book_borrow_system</text>
+      <circle cx="1047" cy="235" r="7" fill="#0d1117" stroke="#6366f1" stroke-width="3.2"/>
+      <text x="1047" y="219" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">online_tech_shop-web</text>
       <rect x="48" y="488" width="142" height="32" rx="16" fill="#b4690e"/>
       <rect x="57" y="494" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
-      <text x="71" y="508" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#b4690e">JAV</text>
+      <text x="71" y="508" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#b4690e">JAVA</text>
       <text x="139" y="508" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JAVA</text>
-      <circle cx="262" cy="504" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
-      <text x="262" y="528" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">spring-boot-le…</text>
-      <circle cx="377" cy="504" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
-      <text x="377" y="489" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Shop-java-proj…</text>
-      <circle cx="908" cy="481" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
-      <text x="908" y="505" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">apwj_final</text>
-      <rect x="48" y="262" width="142" height="32" rx="16" fill="#e34c26"/>
+      <circle cx="317" cy="504" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
+      <text x="317" y="529" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">spring-boot-learn</text>
+      <circle cx="820" cy="481" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
+      <text x="820" y="506" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Shop-java-project</text>
+      <circle cx="1015" cy="481" r="7" fill="#0d1117" stroke="#b4690e" stroke-width="3.2"/>
+      <text x="1015" y="465" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">apwj_final</text>
+      <rect x="48" y="262" width="142" height="32" rx="16" fill="#ec4899"/>
       <rect x="57" y="268" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
-      <text x="71" y="282" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#e34c26">HTM</text>
-      <text x="139" y="282" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">HTML</text>
-      <circle cx="352" cy="278" r="7" fill="#0d1117" stroke="#e34c26" stroke-width="3.2"/>
-      <text x="352" y="263" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">employee-manag…</text>
-      <circle cx="947" cy="157" r="7" fill="#0d1117" stroke="#e34c26" stroke-width="3.2"/>
-      <text x="947" y="142" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">collected-poje…</text>
-      <rect x="48" y="554" width="142" height="32" rx="16" fill="#da5b0b"/>
+      <text x="71" y="282" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#ec4899">JUP</text>
+      <text x="139" y="282" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JUPYTER</text>
+      <circle cx="343" cy="278" r="7" fill="#0d1117" stroke="#ec4899" stroke-width="3.2"/>
+      <text x="343" y="262" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Data-ML-backup</text>
+      <circle cx="950" cy="157" r="7" fill="#0d1117" stroke="#ec4899" stroke-width="3.2"/>
+      <text x="950" y="141" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Cricket-Match-Outcome-Pre…</text>
+      <rect x="48" y="554" width="142" height="32" rx="16" fill="#a91e50"/>
       <rect x="57" y="560" width="28" height="20" rx="4" fill="#0d1117" opacity="0.9"/>
-      <text x="71" y="574" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#da5b0b">JUP</text>
-      <text x="139" y="574" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">JUPYTER NO…</text>
-      <circle cx="286" cy="570" r="7" fill="#0d1117" stroke="#da5b0b" stroke-width="3.2"/>
-      <text x="286" y="594" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Data-ML-backup</text>
-      <circle cx="878" cy="403" r="7" fill="#0d1117" stroke="#da5b0b" stroke-width="3.2"/>
-      <text x="878" y="427" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">Cricket-Match-…</text>
+      <text x="71" y="574" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="800" fill="#a91e50">EJS</text>
+      <text x="139" y="574" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0d1117">EJS</text>
+      <circle cx="291" cy="570" r="7" fill="#0d1117" stroke="#a91e50" stroke-width="3.2"/>
+      <text x="291" y="595" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">postApp-express-ejs</text>
+      <circle cx="886" cy="403" r="7" fill="#0d1117" stroke="#a91e50" stroke-width="3.2"/>
+      <text x="886" y="428" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#e6edf3">noteapp-express-ejs</text>
       <g>
         <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5"/>
         <animateMotion dur="12s" begin="-1s" repeatCount="indefinite" rotate="auto">
@@ -104,13 +104,13 @@
         </animateMotion>
       </g>
       <g>
-        <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="#e34c26" stroke-width="2.5"/>
+        <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
         <animateMotion dur="15.6s" begin="-13s" repeatCount="indefinite" rotate="auto">
           <mpath href="#metro-track-4"/>
         </animateMotion>
       </g>
       <g>
-        <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="#da5b0b" stroke-width="2.5"/>
+        <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="#ffffff" stroke="#a91e50" stroke-width="2.5"/>
         <animateMotion dur="16.5s" begin="-16s" repeatCount="indefinite" rotate="auto">
           <mpath href="#metro-track-5"/>
         </animateMotion>
