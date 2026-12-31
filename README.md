@@ -16,6 +16,14 @@
 
 <br />
 
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-principles-light.svg" />
+  <img src="./assets/metro-principles-dark.svg" width="100%" alt="Operating principles" />
+</picture>
+
+<br />
+
 <table>
   <tr>
     <td width="50%">
@@ -50,12 +58,23 @@
 <br />
 
 
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-stats-light.svg" />
+  <img src="./assets/metro-stats-dark.svg" width="100%" alt="Your GitHub Stats" />
+</picture>
+
+<br />
+
+
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/metro-stack-light.svg" />
   <img src="./assets/metro-stack-dark.svg" width="100%" alt="Lines" />
 </picture>
 
 <br />
+
 
 
 <picture>
@@ -66,6 +85,7 @@
 <br />
 
 
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/metro-toolkit-light.svg" />
   <img src="./assets/metro-toolkit-dark.svg" width="100%" alt="Platform toolkit" />
@@ -73,7 +93,3 @@
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/metro-principles-light.svg" />
-  <img src="./assets/metro-principles-dark.svg" width="100%" alt="Operating principles" />
-</picture>
