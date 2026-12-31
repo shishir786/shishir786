@@ -62,7 +62,20 @@ const esc = (s = "") =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 
-const truncate = (s = "", max = 72) => (s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s);
+const truncate = (s = "", max = 72) =>
+  s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+
+async function fetchAvatarBase64(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return "";
+    const buf = Buffer.from(await res.arrayBuffer());
+    const type = res.headers.get("content-type") || "image/png";
+    return `data:${type};base64,${buf.toString("base64")}`;
+  } catch {
+    return "";
+  }
+}
 
 async function ghGraphQL(query, variables = {}) {
   const res = await fetch("https://api.github.com/graphql", {
@@ -74,7 +87,9 @@ async function ghGraphQL(query, variables = {}) {
     },
     body: JSON.stringify({ query, variables }),
   });
-  if (!res.ok) throw new Error(`GitHub GraphQL error ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    throw new Error(`GitHub GraphQL error ${res.status}: ${await res.text()}`);
+  }
   const json = await res.json();
   if (json.errors) throw new Error(JSON.stringify(json.errors));
   return json.data;
@@ -175,7 +190,8 @@ async function fetchData() {
     else if (i < allDays.length - 1) break;
   }
 
-  const recentWeeks = user.contributionsCollection.contributionCalendar.weeks.slice(-26);
+  const recentWeeks =
+    user.contributionsCollection.contributionCalendar.weeks.slice(-26);
 
   return {
     user,
@@ -183,19 +199,20 @@ async function fetchData() {
     totalStars,
     topLangs,
     recentWeeks,
-    totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
+    totalContributions:
+      user.contributionsCollection.contributionCalendar.totalContributions,
     currentStreak,
     longestStreak,
   };
 }
 
-function renderMetroMap(d, t) {
+function renderMetroMap(d, t, avatarDataUri = "") {
   const w = 900;
-  const h = 360;
+  const h = 440;
   const cx = w / 2;
-  const cy = 205;
+  const cy = 248;
 
-  // Group repos by primary language
+  // Group repos by primary language (up to 4 lines: 2 left, 2 right)
   const groups = new Map();
   for (const r of d.repos) {
     const lang = r.primaryLanguage?.name;
@@ -207,39 +224,112 @@ function renderMetroMap(d, t) {
     .sort((a, b) => b[1].length - a[1].length)
     .slice(0, 4);
 
-  const anchors = [
-    { x1: cx - 320, y1: 110, x2: cx - 90, y2: cy - 35, labelX: 46, labelY: 110 },
-    { x1: cx + 90, y1: cy - 35, x2: cx + 320, y2: 110, labelX: w - 166, labelY: 110 },
-    { x1: cx - 320, y1: 295, x2: cx - 90, y2: cy + 35, labelX: 46, labelY: 295 },
-    { x1: cx + 90, y1: cy + 35, x2: cx + 320, y2: 295, labelX: w - 166, labelY: 295 },
+  const configs = [
+    // Left top (horizontal trunk -> angled into hub)
+    {
+      pillX: 36,
+      pillY: 132,
+      trunkX1: 176,
+      trunkX2: 315,
+      elbowX: 392,
+      y: 146,
+      hubY: cy - 26,
+    },
+    // Right top
+    {
+      pillX: 724,
+      pillY: 132,
+      trunkX1: 724,
+      trunkX2: 585,
+      elbowX: 508,
+      y: 146,
+      hubY: cy - 26,
+    },
+    // Left bottom
+    {
+      pillX: 36,
+      pillY: 348,
+      trunkX1: 176,
+      trunkX2: 315,
+      elbowX: 392,
+      y: 362,
+      hubY: cy + 26,
+    },
+    // Right bottom
+    {
+      pillX: 724,
+      pillY: 348,
+      trunkX1: 724,
+      trunkX2: 585,
+      elbowX: 508,
+      y: 362,
+      hubY: cy + 26,
+    },
   ];
 
   let linesSvg = "";
   lines.forEach(([lang, repoNames], idx) => {
-    const a = anchors[idx];
+    const c = configs[idx];
     const color = LANG_COLORS[lang] || t.lineColors[idx % t.lineColors.length];
     const stops = repoNames.slice(0, 3);
-    linesSvg += `<path d="M ${a.x1} ${a.y1} L ${a.x2} ${a.y2} L ${cx} ${cy}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
-    linesSvg += `<rect x="${a.labelX}" y="${a.labelY - 12}" width="120" height="24" rx="12" fill="${color}"/>`;
-    linesSvg += `<text x="${a.labelX + 60}" y="${a.labelY + 4}" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" fill="#0d1117">${esc(lang.toUpperCase())}</text>`;
 
+    const pathD = `M ${c.trunkX1} ${c.y} L ${c.trunkX2} ${c.y} L ${c.elbowX} ${c.hubY} L ${cx} ${cy}`;
+
+    // Track line
+    linesSvg += `<path id="line-${idx}" d="${pathD}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    // Animated metro train car along the line
+    const dur = `${6.5 + idx * 1.3}s`;
+    const begin = `${idx * 1.1}s`;
+    linesSvg += `
+      <g>
+        <rect x="-13" y="-5" width="26" height="10" rx="5" fill="#ffffff" stroke="${color}" stroke-width="2.5"/>
+        <animateMotion dur="${dur}" begin="${begin}" repeatCount="indefinite" rotate="auto">
+          <mpath href="#line-${idx}"/>
+        </animateMotion>
+      </g>`;
+
+    // Language badge pill
+    linesSvg += `
+      <rect x="${c.pillX}" y="${c.pillY}" width="136" height="28" rx="14" fill="${color}"/>
+      <text x="${c.pillX + 68}" y="${c.pillY + 18}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11" font-weight="800" fill="#0d1117">${esc(lang.toUpperCase())}</text>`;
+
+    // Stations strictly along the flat trunk (zero overlap with pills or hub)
     stops.forEach((name, sIdx) => {
       const ratio = (sIdx + 1) / (stops.length + 1);
-      const sx = a.x1 + (a.x2 - a.x1) * ratio;
-      const sy = a.y1 + (a.y2 - a.y1) * ratio;
-      const label = truncate(name, 20);
-      linesSvg += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="${t.bg}" stroke="${color}" stroke-width="3"/>`;
-      linesSvg += `<text x="${sx.toFixed(1)}" y="${(sy - 12).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10" fill="${t.text}">${esc(label)}</text>`;
+      const sx = c.trunkX1 + (c.trunkX2 - c.trunkX1) * ratio;
+      const label = truncate(name, 16);
+      const labelY = sIdx % 2 === 0 ? c.y - 16 : c.y + 26;
+      linesSvg += `
+        <circle cx="${sx.toFixed(1)}" cy="${c.y}" r="6" fill="${t.bg}" stroke="${color}" stroke-width="3.5"/>
+        <text x="${sx.toFixed(1)}" y="${labelY}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5" font-weight="600" fill="${t.text}">${esc(label)}</text>`;
     });
   });
 
+  const avatarClip = avatarDataUri
+    ? `<defs><clipPath id="hubClip"><circle cx="${cx}" cy="${cy}" r="36"/></clipPath></defs>
+       <image href="${avatarDataUri}" x="${cx - 36}" y="${cy - 36}" width="72" height="72" clip-path="url(#hubClip)"/>`
+    : `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="${t.text}">@${esc(d.user.login)}</text>`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-  <rect width="${w}" height="${h}" rx="12" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
-  <text x="28" y="34" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11" font-weight="700" fill="#2ea043" letter-spacing="1.5">COMMIT METRO</text>
-  <text x="28" y="60" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="700" fill="${t.text}">Every line is a language, every stop a project</text>
+  <rect width="${w}" height="${h}" rx="14" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
+  <text x="32" y="42" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="700" fill="#2ea043" letter-spacing="2">COMMIT METRO</text>
+  <text x="32" y="76" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="800" fill="${t.text}">Every line is a language, every stop a project</text>
+
   ${linesSvg}
-  <circle cx="${cx}" cy="${cy}" r="34" fill="${t.card}" stroke="${t.accent}" stroke-width="4"/>
-  <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="700" fill="${t.text}">@${esc(d.user.login)}</text>
+
+  <!-- Pulsing interchange halo -->
+  <circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#2ea043" stroke-width="2" opacity="0.45">
+    <animate attributeName="r" values="40;54;40" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.08;0.6" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="${cx}" cy="${cy}" r="39" fill="${t.card}" stroke="${t.accent}" stroke-width="4"/>
+  ${avatarClip}
+
+  <rect x="${cx - 56}" y="${cy + 46}" width="112" height="24" rx="12" fill="${t.card}" stroke="${t.border}"/>
+  <text x="${cx}" y="${cy + 62}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5" font-weight="700" fill="${t.text}">@${esc(d.user.login)}</text>
+
+  <text x="${w - 24}" y="${h - 16}" text-anchor="end" font-family="ui-monospace,monospace" font-size="10.5" fill="${t.muted}">self-hosted metro</text>
 </svg>`;
 }
 
@@ -247,7 +337,9 @@ function renderAbout(d, t) {
   const w = 900;
   const h = 152;
   const name = d.user.name || d.user.login;
-  const bio = d.user.bio || "Full-stack & backend developer building reliable APIs and clean UIs.";
+  const bio =
+    d.user.bio ||
+    "Full-stack & backend developer building reliable APIs and clean UIs.";
   const meta = [
     d.user.location || "Dhaka, Bangladesh",
     d.user.company ? d.user.company.replace(/^@/, "") : "Startup",
@@ -272,11 +364,13 @@ function renderCard(repo, index, t) {
   const w = 442;
   const h = 160;
   const lang = repo?.primaryLanguage?.name || "Code";
-  const langColor = repo?.primaryLanguage?.color || LANG_COLORS[lang] || t.accent;
+  const langColor =
+    repo?.primaryLanguage?.color || LANG_COLORS[lang] || t.accent;
   const title = truncate(repo?.name || "Project", 34);
   const desc = repo?.description || "A project in progress.";
   const line1 = desc.slice(0, 52);
-  const line2 = desc.length > 52 ? truncate(desc.slice(52).trimStart(), 52) : "";
+  const line2 =
+    desc.length > 52 ? truncate(desc.slice(52).trimStart(), 52) : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
@@ -357,9 +451,13 @@ function renderLog(d, t) {
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const data = await fetchData();
+  const avatarUrl = `https://github.com/${USERNAME}.png?size=160`;
+  const avatarDataUri = await fetchAvatarBase64(avatarUrl);
 
   const repoByName = new Map(data.repos.map((r) => [r.name, r]));
-  const featured = FEATURED_REPOS.map((name) => repoByName.get(name)).filter(Boolean);
+  const featured = FEATURED_REPOS.map((name) => repoByName.get(name)).filter(
+    Boolean
+  );
   while (featured.length < 4 && data.repos.length > featured.length) {
     const next = data.repos.find((r) => !featured.includes(r));
     if (!next) break;
@@ -367,10 +465,22 @@ async function main() {
   }
 
   for (const [mode, theme] of Object.entries(THEMES)) {
-    fs.writeFileSync(path.join(OUT_DIR, `metro-map-${mode}.svg`), renderMetroMap(data, theme));
-    fs.writeFileSync(path.join(OUT_DIR, `metro-about-${mode}.svg`), renderAbout(data, theme));
-    fs.writeFileSync(path.join(OUT_DIR, `metro-stack-${mode}.svg`), renderStack(data, theme));
-    fs.writeFileSync(path.join(OUT_DIR, `metro-log-${mode}.svg`), renderLog(data, theme));
+    fs.writeFileSync(
+      path.join(OUT_DIR, `metro-map-${mode}.svg`),
+      renderMetroMap(data, theme, avatarDataUri)
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `metro-about-${mode}.svg`),
+      renderAbout(data, theme)
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `metro-stack-${mode}.svg`),
+      renderStack(data, theme)
+    );
+    fs.writeFileSync(
+      path.join(OUT_DIR, `metro-log-${mode}.svg`),
+      renderLog(data, theme)
+    );
     featured.slice(0, 4).forEach((repo, i) => {
       fs.writeFileSync(
         path.join(OUT_DIR, `metro-card-${i}-${mode}.svg`),
