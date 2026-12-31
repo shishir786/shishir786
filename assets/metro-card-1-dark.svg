@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="572" height="160" viewBox="0 0 572 160">
-  <rect width="572" height="160" rx="12" fill="#151b23" stroke="#30363d" stroke-width="1"/>
-  <circle cx="30" cy="30" r="10" fill="#facc15"/>
-  <text x="30" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0d1117">M</text>
-  <text x="48" y="34" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#8b949e">Pinned 02</text>
-  <rect x="454" y="18" width="98" height="22" rx="11" fill="#21262d"/>
-  <text x="503" y="33" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="600" fill="#facc15">JavaScript</text>
-  <text x="24" y="72" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" fill="#e6edf3">flexytache-website</text>
-  <text x="24" y="96" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="#8b949e">A modern service marketplace platform built with Next.js 15, enablin</text>
-  <text x="24" y="114" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="#8b949e">g users to discover and book services from verified providers. Feat…</text>
-  <text x="24" y="140" font-family="ui-monospace,monospace" font-size="11.5" fill="#8b949e">★ 0   ⑂ 0   ● JavaScript</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="166" viewBox="0 0 572 166">
+  <rect width="572" height="166" rx="12" fill="#151b23" stroke="#30363d" stroke-width="1"/>
+  <rect x="0" y="0" width="572" height="4" rx="2" fill="#facc15" opacity="0.9"/>
+  <circle cx="30" cy="33" r="10" fill="#facc15"/>
+  <text x="30" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0d1117">M</text>
+  <text x="48" y="37" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#8b949e">Station 02</text>
+  <rect x="448" y="21" width="100" height="23" rx="11.5" fill="#21262d" stroke="#facc15" stroke-width="1"/>
+  <text x="498" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#facc15">JavaScript</text>
+  <text x="24" y="73" font-family="system-ui,-apple-system,sans-serif" font-size="17.5" font-weight="700" fill="#e6edf3">flexytache-website</text>
+  <text x="24" y="98" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="#8b949e">A modern service marketplace platform built with Next.js 15,</text><text x="24" y="117" font-family="system-ui,-apple-system,sans-serif" font-size="12.5" fill="#8b949e">enabling users to discover and book services from verified…</text>
+  <line x1="24" y1="128" x2="548" y2="128" stroke="#30363d" stroke-width="0.75" opacity="0.6"/>
+  <text x="24" y="148" font-family="ui-monospace,monospace" font-size="11.5" fill="#8b949e">★ 0   ⑂ 0   ● JavaScript</text>
 </svg>
