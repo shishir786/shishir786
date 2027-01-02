@@ -15,10 +15,10 @@
       <text x="530" y="156" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">2</text>
       <g transform="translate(34, 174)"><path fill="#be185d" d="M8.5 1.5c.3 2.1-.9 3.4-1.8 4.3-.6.6-.9 1.2-.9 1.8 0 .5.3.9.8.9.5 0 .9-.4.9-1.1 0-.5.2-1 .5-1.4 1.6 1.2 2.9 2.9 2.9 5 0 2.5-2 4.4-4.4 4.4S2 12.6 2 10.1c0-2.7 2.2-4.6 3.7-6.3.9-1 2.2-1.8 2.8-2.3z"/></g>
       <text x="62" y="186" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#1f2328">Current Streak:</text>
-      <text x="530" y="186" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">6 days</text>
+      <text x="530" y="186" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">8 days</text>
       <g transform="translate(34, 204)"><rect x="2" y="9" width="2.4" height="5" rx="1" fill="#be185d"/><rect x="6.8" y="5.5" width="2.4" height="8.5" rx="1" fill="#be185d"/><rect x="11.6" y="2.5" width="2.4" height="11.5" rx="1" fill="#be185d"/></g>
       <text x="62" y="216" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#1f2328">Weekly Contribution Trend:</text>
-      <text x="530" y="216" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">113</text>
+      <text x="530" y="216" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">121</text>
       <g transform="translate(34, 234)"><circle cx="8" cy="8" r="6" fill="none" stroke="#be185d" stroke-width="1.8"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/></g>
       <text x="62" y="246" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#1f2328">Avg Contributions / Day:</text>
       <text x="530" y="246" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">8.4</text>
@@ -27,7 +27,7 @@
       <text x="530" y="276" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">B+</text>
       <g transform="translate(34, 294)"><polyline points="2,12 6,7.5 9.5,10 14,4" fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
       <text x="62" y="306" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="500" fill="#1f2328">Contributions (Past Year):</text>
-      <text x="530" y="306" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">3,095</text>
+      <text x="530" y="306" text-anchor="end" font-family="ui-monospace,monospace" font-size="14.5" font-weight="800" fill="#1f2328">3,128</text>
   <circle cx="680" cy="205" r="68" fill="none" stroke="#eaeef2" stroke-width="11"/>
   <circle cx="680" cy="205" r="68" fill="none" stroke="#7e22ce" stroke-width="11" stroke-linecap="round" stroke-dasharray="247.8 427.3" transform="rotate(-90 680 205)"/>
   <text x="680" y="209" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="30" font-weight="800" fill="#1f2328">B+</text>
